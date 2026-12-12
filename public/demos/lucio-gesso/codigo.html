@@ -1,0 +1,4131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucio Gesso | Código</title>
+  <style>
+    :root { color-scheme: dark; background: #090D0F; color: #F5F5F5; font-family: system-ui, sans-serif; }
+    body { max-width: 65rem; margin: 2rem auto; padding: 0 1rem; }
+    a { color: #00E676; }
+    details { background: #111719; border: 1px solid #234238; border-radius: .5rem; margin: .75rem 0; padding: .75rem; }
+    summary { cursor: pointer; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Código da demonstração Lucio Gesso</h1>
+    <p><a href="./index.html">Abrir demonstração</a> · <a href="../../index.html#projetos">Voltar ao portfólio</a></p>
+    <details><summary>index.html</summary><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, interactive-widget=resizes-content&quot;&gt;
+
+    &lt;title&gt;Lucio Gesso | Gesso e Drywall&lt;/title&gt;
+
+    &lt;meta name=&quot;description&quot;
+        content=&quot;Especialistas em gesso, drywall, sancas, forros e acabamentos. Solicite seu or&#231;amento.&quot;&gt;
+
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;CSS/lucio_gesso.css&quot;&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;!-- ================= HEADER ================= --&gt;
+
+    &lt;header&gt;
+
+        &lt;div class=&quot;container&quot;&gt;
+
+            &lt;div class=&quot;logo&quot;&gt;
+
+                &lt;a href=&quot;#inicio&quot;&gt;
+
+                    &lt;img src=&quot;assets/IMG/logo.webp&quot; alt=&quot;Logo Lucio Gesso&quot; width=&quot;170&quot; height=&quot;113&quot;&gt;
+
+                &lt;/a&gt;
+
+            &lt;/div&gt;
+
+            &lt;nav id=&quot;menuPrincipal&quot; aria-label=&quot;Menu principal&quot;&gt;
+
+                &lt;ul&gt;
+
+                    &lt;li&gt;
+                        &lt;a href=&quot;#inicio&quot;&gt;In&#237;cio&lt;/a&gt;
+                    &lt;/li&gt;
+
+                    &lt;li&gt;
+                        &lt;a href=&quot;#servicos&quot;&gt;Servi&#231;os&lt;/a&gt;
+                    &lt;/li&gt;
+
+                    &lt;li&gt;
+                        &lt;a href=&quot;#sobre&quot;&gt;Sobre&lt;/a&gt;
+                    &lt;/li&gt;
+
+                    &lt;li&gt;
+                        &lt;a href=&quot;#portfolio&quot;&gt;Trabalhos&lt;/a&gt;
+                    &lt;/li&gt;
+
+                    &lt;li&gt;
+                        &lt;a href=&quot;#contato&quot;&gt;Contato&lt;/a&gt;
+                    &lt;/li&gt;
+
+                    &lt;!-- S&#243; aparece no menu mobile (o bot&#227;o do cabe&#231;alho some em telas muito pequenas) --&gt;
+                    &lt;li class=&quot;nav-cta&quot;&gt;
+                        &lt;a href=&quot;https://wa.me/5541984501527?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento.&quot;
+                            target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;
+                            &lt;svg class=&quot;icone&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;assets/icons.svg#whatsapp&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+                            Solicitar or&#231;amento
+                        &lt;/a&gt;
+                    &lt;/li&gt;
+
+                &lt;/ul&gt;
+
+            &lt;/nav&gt;
+
+            &lt;a href=&quot;https://wa.me/5541984501527?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento.&quot;
+                class=&quot;btn-header&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;
+
+                Solicitar or&#231;amento
+
+            &lt;/a&gt;
+
+            &lt;button type=&quot;button&quot; class=&quot;menu-toggle&quot; id=&quot;menuToggle&quot; aria-label=&quot;Abrir menu&quot;
+                aria-expanded=&quot;false&quot; aria-controls=&quot;menuPrincipal&quot;&gt;
+                &lt;span class=&quot;menu-toggle-barras&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+            &lt;/button&gt;
+
+        &lt;/div&gt;
+
+    &lt;/header&gt;
+
+
+    &lt;!-- ================= MAIN ================= --&gt;
+
+    &lt;main&gt;
+
+
+        &lt;!-- ================= HERO ================= --&gt;
+
+        &lt;section id=&quot;inicio&quot;&gt;
+
+            &lt;!-- Imagem de fundo do ambiente --&gt;
+            &lt;img src=&quot;assets/IMG/8.webp&quot; alt=&quot;Ambiente com acabamento em gesso e ilumina&#231;&#227;o&quot;
+                class=&quot;hero-imagem&quot; width=&quot;736&quot; height=&quot;921&quot; fetchpriority=&quot;high&quot;&gt;
+
+            &lt;div class=&quot;container&quot;&gt;
+
+                &lt;div class=&quot;hero-texto&quot;&gt;
+
+                    &lt;h1&gt;
+                        Especialistas em Reparos em Drywall
+                    &lt;/h1&gt;
+
+                    &lt;p&gt;
+                        H&#225; mais de 25 anos transformando ambientes
+                        com qualidade, experi&#234;ncia e acabamento impec&#225;vel.
+                    &lt;/p&gt;
+
+                    &lt;a href=&quot;https://wa.me/5541984501527?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento.&quot;
+                        class=&quot;btn-principal&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;
+                        &lt;svg class=&quot;icone&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;assets/icons.svg#whatsapp&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+                        Solicite seu or&#231;amento sem compromisso
+                    &lt;/a&gt;
+
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+
+        &lt;/section&gt;
+
+        &lt;!-- ================= SERVI&#199;OS ================= --&gt;
+
+        &lt;section id=&quot;servicos&quot;&gt;
+
+            &lt;div class=&quot;container&quot;&gt;
+
+                &lt;h2&gt;Nossos Servi&#231;os&lt;/h2&gt;
+
+
+                &lt;div class=&quot;cards&quot;&gt;
+
+
+                    &lt;div class=&quot;card&quot;&gt;
+
+                        &lt;h3&gt;
+                            Forro de Gesso
+                        &lt;/h3&gt;
+
+                        &lt;p&gt;
+                            Instala&#231;&#227;o de forros em gesso
+                            com acabamento de qualidade.
+                        &lt;/p&gt;
+
+                    &lt;/div&gt;
+
+
+                    &lt;div class=&quot;card&quot;&gt;
+
+                        &lt;h3&gt;
+                            Rebaixamento de Teto
+                        &lt;/h3&gt;
+
+                        &lt;p&gt;
+                            Rebaixamento de teto em gesso para
+                            valorizar o ambiente, melhorar a ilumina&#231;&#227;o
+                            e proporcionar um acabamento moderno e elegante.
+                        &lt;/p&gt;
+
+                    &lt;/div&gt;
+
+
+                    &lt;div class=&quot;card&quot;&gt;
+
+                        &lt;h3&gt;
+                            Drywall
+                        &lt;/h3&gt;
+
+                        &lt;p&gt;
+                            Divis&#243;rias e paredes em drywall
+                            para diversos ambientes.
+                        &lt;/p&gt;
+
+                    &lt;/div&gt;
+
+
+                    &lt;div class=&quot;card&quot;&gt;
+
+                        &lt;h3&gt;
+                            Sancas
+                        &lt;/h3&gt;
+
+                        &lt;p&gt;
+                            Sancas modernas para valorizar
+                            qualquer ambiente.
+                        &lt;/p&gt;
+
+                    &lt;/div&gt;
+
+
+                    &lt;div class=&quot;card&quot;&gt;
+
+                        &lt;h3&gt;
+                            Molduras
+                        &lt;/h3&gt;
+
+                        &lt;p&gt;
+                            Molduras decorativas para
+                            acabamento interno.
+                        &lt;/p&gt;
+
+                    &lt;/div&gt;
+
+
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+
+        &lt;/section&gt;
+
+
+        &lt;!-- ================= SOBRE ================= --&gt;
+
+        &lt;section id=&quot;sobre&quot;&gt;
+
+            &lt;div class=&quot;container&quot;&gt;
+
+                &lt;h2&gt;
+                    Sobre a Lucio Gesso
+                &lt;/h2&gt;
+
+                &lt;p&gt;
+
+                    H&#225; mais de 25 anos, transformamos ambientes
+                    com servi&#231;os de gesso e drywall, oferecendo
+                    solu&#231;&#245;es com qualidade, organiza&#231;&#227;o e
+                    acabamento profissional.
+
+                    Nosso compromisso &#233; entregar cada projeto
+                    com responsabilidade, pontualidade e aten&#231;&#227;o
+                    aos detalhes.
+
+                &lt;/p&gt;
+
+            &lt;/div&gt;
+
+        &lt;/section&gt;
+
+
+        &lt;!-- ================= PORTF&#211;LIO / TRABALHOS ================= --&gt;
+
+        &lt;section id=&quot;portfolio&quot;&gt;
+
+            &lt;div class=&quot;container&quot;&gt;
+
+                &lt;h2&gt;
+                    Conhe&#231;a Nosso Trabalho
+                &lt;/h2&gt;
+
+                &lt;div class=&quot;carrossel&quot;&gt;
+
+                    &lt;button class=&quot;carrossel-btn carrossel-prev&quot; aria-label=&quot;Imagem anterior&quot;&gt;
+                        &lt;svg class=&quot;icone&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;assets/icons.svg#chevron-left&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+                    &lt;/button&gt;
+
+                    &lt;div class=&quot;carrossel-viewport&quot;&gt;
+
+                        &lt;div class=&quot;carrossel-track&quot;&gt;
+
+                            &lt;div class=&quot;carrossel-slide&quot;&gt;
+                                &lt;img src=&quot;assets/IMG/1.webp&quot; alt=&quot;Trabalho realizado em gesso&quot; width=&quot;736&quot; height=&quot;982&quot;&gt;
+                            &lt;/div&gt;
+
+                            &lt;div class=&quot;carrossel-slide&quot;&gt;
+                                &lt;img src=&quot;assets/IMG/2.webp&quot; alt=&quot;Trabalho realizado em gesso&quot; width=&quot;474&quot; height=&quot;845&quot;&gt;
+                            &lt;/div&gt;
+
+                            &lt;div class=&quot;carrossel-slide&quot;&gt;
+                                &lt;img src=&quot;assets/IMG/3.webp&quot; alt=&quot;Trabalho realizado em gesso&quot; width=&quot;736&quot; height=&quot;981&quot;&gt;
+                            &lt;/div&gt;
+
+                            &lt;div class=&quot;carrossel-slide&quot;&gt;
+                                &lt;img src=&quot;assets/IMG/4.webp&quot; alt=&quot;Servi&#231;o de drywall realizado&quot; width=&quot;736&quot; height=&quot;1308&quot;&gt;
+                            &lt;/div&gt;
+
+                            &lt;div class=&quot;carrossel-slide&quot;&gt;
+                                &lt;img src=&quot;assets/IMG/5.webp&quot; alt=&quot;Acabamento em gesso&quot; width=&quot;736&quot; height=&quot;981&quot;&gt;
+                            &lt;/div&gt;
+
+                            &lt;div class=&quot;carrossel-slide&quot;&gt;
+                                &lt;img src=&quot;assets/IMG/6.webp&quot; alt=&quot;Projeto realizado pela Lucio Gesso&quot; width=&quot;540&quot; height=&quot;960&quot;&gt;
+                            &lt;/div&gt;
+
+                        &lt;/div&gt;
+
+                    &lt;/div&gt;
+
+                    &lt;button class=&quot;carrossel-btn carrossel-next&quot; aria-label=&quot;Pr&#243;xima imagem&quot;&gt;
+                        &lt;svg class=&quot;icone&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;assets/icons.svg#chevron-right&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+                    &lt;/button&gt;
+
+                    &lt;div class=&quot;carrossel-indicadores&quot;&gt;&lt;/div&gt;
+
+                &lt;/div&gt;
+
+            &lt;/div&gt;
+
+        &lt;/section&gt;
+
+
+        &lt;!-- ================= CONTATO ================= --&gt;
+
+        &lt;section id=&quot;contato&quot;&gt;
+
+            &lt;div class=&quot;container&quot;&gt;
+
+                &lt;h2&gt;
+                    Solicite seu or&#231;amento e transforme seu ambiente com a Lucio Gesso.
+                &lt;/h2&gt;
+
+                &lt;!-- &lt;p&gt;
+                    Solicite seu or&#231;amento e transforme
+                    seu ambiente com a Lucio Gesso.
+                &lt;/p&gt;
+
+                &lt;p&gt;
+                    &lt;strong&gt;WhatsApp:&lt;/strong&gt;
+                    (41) 98450-1527
+                &lt;/p&gt;
+
+                &lt;p&gt;
+                    &lt;strong&gt;Instagram:&lt;/strong&gt;
+                    Lucio Gesso
+                &lt;/p&gt;
+
+                &lt;p&gt;
+                    &lt;strong&gt;E-mail:&lt;/strong&gt;
+                    luciogesso18@gmail.com
+                &lt;/p&gt; --&gt;
+
+
+                &lt;a href=&quot;https://wa.me/5541984501527?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento.&quot;
+                    class=&quot;btn-principal&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;
+
+                    &lt;svg class=&quot;icone&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;assets/icons.svg#whatsapp&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+
+                    Chamar no WhatsApp
+
+                &lt;/a&gt;
+
+            &lt;/div&gt;
+
+        &lt;/section&gt;
+
+    &lt;/main&gt;
+
+
+    &lt;!-- ================= FOOTER ================= --&gt;
+
+    &lt;footer class=&quot;footer&quot;&gt;
+
+        &lt;div class=&quot;container footer-content&quot;&gt;
+
+
+            &lt;!-- IDENTIDADE --&gt;
+
+            &lt;div class=&quot;footer-brand&quot;&gt;
+
+                &lt;img src=&quot;assets/IMG/logo.webp&quot; alt=&quot;Logo Lucio Gesso&quot; width=&quot;170&quot; height=&quot;113&quot; loading=&quot;lazy&quot;&gt;
+
+                &lt;p&gt;
+
+                    H&#225; mais de 25 anos transformando ambientes
+                    com qualidade, experi&#234;ncia e acabamento impec&#225;vel.
+
+                &lt;/p&gt;
+
+            &lt;/div&gt;
+
+
+            &lt;!-- INSTITUCIONAL --&gt;
+
+            &lt;div class=&quot;footer-links&quot;&gt;
+
+                &lt;h3&gt;
+                    Institucional
+                &lt;/h3&gt;
+
+                &lt;a href=&quot;#inicio&quot;&gt;
+                    In&#237;cio
+                &lt;/a&gt;
+
+                &lt;a href=&quot;#servicos&quot;&gt;
+                    Servi&#231;os
+                &lt;/a&gt;
+
+                &lt;a href=&quot;#sobre&quot;&gt;
+                    Quem Somos
+                &lt;/a&gt;
+
+                &lt;a href=&quot;#portfolio&quot;&gt;
+                    Conhe&#231;a Nosso Trabalho
+                &lt;/a&gt;
+
+            &lt;/div&gt;
+
+
+            &lt;!-- ONDE ATENDEMOS --&gt;
+
+            &lt;div class=&quot;footer-links&quot;&gt;
+
+                &lt;h3&gt;
+                    Onde Atendemos
+                &lt;/h3&gt;
+
+                &lt;p&gt;
+                    Curitiba
+                &lt;/p&gt;
+
+                &lt;p&gt;
+                    E
+                &lt;/p&gt;
+
+                &lt;p&gt;
+                    Regi&#245;es Metropolitanas
+                &lt;/p&gt;
+
+            &lt;/div&gt;
+
+
+            &lt;!-- HOR&#193;RIOS --&gt;
+
+            &lt;div class=&quot;footer-links&quot;&gt;
+
+                &lt;h3&gt;
+                    Hor&#225;rios de Atendimento
+                &lt;/h3&gt;
+
+                &lt;p&gt;
+                    Segunda a sexta
+                &lt;/p&gt;
+
+                &lt;p&gt;
+                    8h &#224;s 17h
+                &lt;/p&gt;
+
+            &lt;/div&gt;
+
+
+            &lt;!-- CONTATOS --&gt;
+
+            &lt;div class=&quot;footer-contact&quot;&gt;
+
+                &lt;h3&gt;
+                    Nossos Contatos
+                &lt;/h3&gt;
+
+
+                &lt;a href=&quot;https://wa.me/5541984501527&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;
+
+                    &lt;svg class=&quot;icone&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;assets/icons.svg#whatsapp&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+
+                    (41) ****** - ****
+
+                &lt;/a&gt;
+
+
+                &lt;a href=&quot;https://www.instagram.com/luci.ogesso/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;
+
+                    &lt;svg class=&quot;icone&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;assets/icons.svg#instagram&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+
+                    Instagram
+
+                &lt;/a&gt;
+
+
+                &lt;a href=&quot;mailto:luciogesso18@gmail.com&quot;&gt;
+
+                    &lt;svg class=&quot;icone&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;assets/icons.svg#envelope&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+
+                    luciogesso18@gmail.com
+
+                &lt;/a&gt;
+
+            &lt;/div&gt;
+
+        &lt;/div&gt;
+
+
+        &lt;!-- RODAP&#201; INFERIOR --&gt;
+
+        &lt;div class=&quot;footer-bottom&quot;&gt;
+
+            &lt;p class=&quot;copyright&quot;&gt;
+                &lt;a href=&quot;privacidade.html&quot;&gt;Pol&#237;tica de Privacidade&lt;/a&gt;
+            &lt;/p&gt;
+
+        &lt;/div&gt;
+
+    &lt;/footer&gt;
+
+
+    &lt;!-- ================= BOT&#195;O FLUTUANTE TRIAGEM IA ================= --&gt;
+
+    &lt;button type=&quot;button&quot; class=&quot;triagem-btn&quot; id=&quot;triagemBtn&quot; aria-label=&quot;Iniciar atendimento&quot; aria-expanded=&quot;false&quot;
+        aria-controls=&quot;triagemPainel&quot; aria-haspopup=&quot;dialog&quot;&gt;
+
+        &lt;svg class=&quot;icone&quot; id=&quot;triagemIconAbrir&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;assets/icons.svg#comment-dots&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+        &lt;svg class=&quot;icone&quot; id=&quot;triagemIconFechar&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;assets/icons.svg#xmark&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+
+    &lt;/button&gt;
+
+
+    &lt;!-- ================= PAINEL DE TRIAGEM ================= --&gt;
+
+    &lt;div class=&quot;triagem-painel&quot; id=&quot;triagemPainel&quot; role=&quot;dialog&quot; aria-modal=&quot;false&quot; aria-labelledby=&quot;triagemTitulo&quot;&gt;
+
+        &lt;div class=&quot;triagem-header&quot;&gt;
+
+            &lt;div class=&quot;triagem-header-info&quot;&gt;
+                &lt;strong id=&quot;triagemTitulo&quot;&gt;Lucio Gesso&lt;/strong&gt;
+                &lt;span&gt;Atendimento r&#225;pido&lt;/span&gt;
+            &lt;/div&gt;
+
+            &lt;button type=&quot;button&quot; class=&quot;triagem-encerrar&quot; id=&quot;triagemEncerrar&quot; title=&quot;Encerrar atendimento&quot; aria-label=&quot;Encerrar atendimento&quot;&gt;
+
+                &lt;svg class=&quot;icone&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;&lt;use href=&quot;assets/icons.svg#xmark&quot;&gt;&lt;/use&gt;&lt;/svg&gt;
+                Encerrar
+
+            &lt;/button&gt;
+
+        &lt;/div&gt;
+
+        &lt;p class=&quot;triagem-privacidade&quot; id=&quot;triagemPrivacidade&quot;&gt;
+            Usamos seu nome, telefone e local do servi&#231;o s&#243; para montar a mensagem de or&#231;amento.
+            Nada &#233; enviado at&#233; voc&#234; tocar em &amp;ldquo;Enviar no WhatsApp&amp;rdquo;: a conversa abre no seu
+            WhatsApp e &#233; voc&#234; quem confirma o envio.
+            &lt;a href=&quot;privacidade.html&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Pol&#237;tica de Privacidade&lt;/a&gt;
+        &lt;/p&gt;
+
+        &lt;div class=&quot;triagem-corpo&quot; id=&quot;triagemCorpo&quot; role=&quot;log&quot; aria-live=&quot;polite&quot; aria-relevant=&quot;additions&quot;
+            aria-label=&quot;Conversa de atendimento&quot;&gt;
+            &lt;!-- As mensagens e perguntas s&#227;o inseridas aqui via JS --&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;triagem-rodape&quot; id=&quot;triagemRodape&quot;&gt;
+            &lt;!-- Input de texto ou bot&#245;es de op&#231;&#227;o aparecem aqui via JS --&gt;
+        &lt;/div&gt;
+
+    &lt;/div&gt;
+
+
+    &lt;script type=&quot;module&quot; src=&quot;JS/lucio_gesso.js&quot;&gt;&lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre></details>
+<details><summary>privacidade.html</summary><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Pol&#237;tica de Privacidade | Lucio Gesso&lt;/title&gt;
+    &lt;meta name=&quot;description&quot; content=&quot;Como a Lucio Gesso trata os dados informados no atendimento r&#225;pido e nos contatos pelo site.&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;CSS/lucio_gesso.css&quot;&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;header&gt;
+        &lt;div class=&quot;container&quot;&gt;
+            &lt;div class=&quot;logo&quot;&gt;
+                &lt;a href=&quot;index.html&quot; aria-label=&quot;Voltar para a p&#225;gina inicial&quot;&gt;
+                    &lt;img src=&quot;assets/IMG/logo.webp&quot; alt=&quot;Logo Lucio Gesso&quot; width=&quot;170&quot; height=&quot;113&quot;&gt;
+                &lt;/a&gt;
+            &lt;/div&gt;
+            &lt;a href=&quot;index.html&quot; class=&quot;btn-header&quot;&gt;Voltar ao site&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;article class=&quot;pagina-texto container&quot;&gt;
+
+            &lt;h1&gt;Pol&#237;tica de Privacidade&lt;/h1&gt;
+            &lt;p class=&quot;pagina-texto-data&quot;&gt;&#218;ltima atualiza&#231;&#227;o: 22 de outubro de 2026&lt;/p&gt;
+
+            &lt;p&gt;
+                Esta p&#225;gina explica, em linguagem simples, quais dados pessoais o site da &lt;strong&gt;Lucio Gesso&lt;/strong&gt;
+                trata, para que s&#227;o usados e quais s&#227;o os seus direitos, conforme a Lei Geral de Prote&#231;&#227;o de Dados
+                (LGPD – Lei n&#186; 13.709/2018).
+            &lt;/p&gt;
+
+            &lt;h2&gt;1. Quem &#233; o respons&#225;vel&lt;/h2&gt;
+            &lt;p&gt;
+                A Lucio Gesso, prestadora de servi&#231;os de gesso e drywall em Curitiba e Regi&#227;o Metropolitana, &#233; a
+                respons&#225;vel pelo tratamento dos dados. Contato para assuntos de privacidade:
+                &lt;a href=&quot;mailto:luciogesso18@gmail.com&quot;&gt;luciogesso18@gmail.com&lt;/a&gt;.
+            &lt;/p&gt;
+
+            &lt;h2&gt;2. Quais dados s&#227;o tratados&lt;/h2&gt;
+            &lt;p&gt;Somente o que voc&#234; digita no atendimento r&#225;pido do site, para pedir um or&#231;amento:&lt;/p&gt;
+            &lt;ul&gt;
+                &lt;li&gt;servi&#231;o desejado e urg&#234;ncia;&lt;/li&gt;
+                &lt;li&gt;bairro ou cidade onde o servi&#231;o ser&#225; feito;&lt;/li&gt;
+                &lt;li&gt;seu nome;&lt;/li&gt;
+                &lt;li&gt;seu telefone com WhatsApp.&lt;/li&gt;
+            &lt;/ul&gt;
+            &lt;p&gt;
+                N&#227;o pedimos documentos, endere&#231;o completo, dados de pagamento nem informa&#231;&#245;es sens&#237;veis. Evite
+                inform&#225;-los no atendimento.
+            &lt;/p&gt;
+
+            &lt;h2&gt;3. Para que usamos&lt;/h2&gt;
+            &lt;p&gt;
+                Exclusivamente para montar a mensagem do seu pedido de or&#231;amento e, se voc&#234; a enviar, responder a ela
+                e combinar o atendimento (procedimentos preliminares a um contrato, a pedido do titular – LGPD,
+                art. 7&#186;, V). N&#227;o vendemos seus dados e n&#227;o os usamos para publicidade.
+            &lt;/p&gt;
+
+            &lt;h2&gt;4. Como funciona o envio&lt;/h2&gt;
+            &lt;ul&gt;
+                &lt;li&gt;
+                    Enquanto voc&#234; responde &#224;s perguntas, os dados ficam &lt;strong&gt;apenas no seu navegador&lt;/strong&gt;, na
+                    mem&#243;ria da p&#225;gina. O site &lt;strong&gt;n&#227;o envia&lt;/strong&gt; essas informa&#231;&#245;es para nenhum servidor da Lucio
+                    Gesso e n&#227;o as grava. Elas desaparecem ao fechar a p&#225;gina ou ao tocar em &amp;ldquo;Encerrar&amp;rdquo;.
+                &lt;/li&gt;
+                &lt;li&gt;
+                    Ao tocar em &amp;ldquo;Enviar no WhatsApp&amp;rdquo;, o site apenas &lt;strong&gt;abre o WhatsApp com a mensagem
+                    j&#225; preenchida&lt;/strong&gt;. A mensagem s&#243; &#233; enviada se &lt;strong&gt;voc&#234;&lt;/strong&gt; confirmar o envio no
+                    pr&#243;prio WhatsApp.
+                &lt;/li&gt;
+            &lt;/ul&gt;
+
+            &lt;h2&gt;5. Servi&#231;os de terceiros&lt;/h2&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;strong&gt;WhatsApp (Meta)&lt;/strong&gt; – quando voc&#234; confirma o envio, a mensagem passa a ser tratada
+                    pelo WhatsApp, conforme a pol&#237;tica dele, e chega ao n&#250;mero de atendimento da Lucio Gesso.&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;Netlify&lt;/strong&gt; – hospedagem do site. Como em qualquer site, o provedor pode registrar
+                    dados t&#233;cnicos de acesso (como endere&#231;o IP, navegador, data e hora) ao carregar as p&#225;ginas,
+                    independentemente da triagem.&lt;/li&gt;
+                &lt;li&gt;&lt;strong&gt;Instagram&lt;/strong&gt; – apenas se voc&#234; clicar no link para o perfil da empresa.&lt;/li&gt;
+            &lt;/ul&gt;
+            &lt;p&gt;
+                Alguns desses servi&#231;os t&#234;m servidores fora do Brasil, o que pode envolver transfer&#234;ncia internacional
+                de dados, realizada com base nas garantias oferecidas por cada empresa.
+            &lt;/p&gt;
+
+            &lt;h2&gt;6. Por quanto tempo guardamos&lt;/h2&gt;
+            &lt;p&gt;
+                As conversas iniciadas por voc&#234; ficam no WhatsApp da empresa pelo tempo necess&#225;rio para atender ao seu
+                pedido e cumprir obriga&#231;&#245;es legais. Depois disso, podem ser apagadas.
+            &lt;/p&gt;
+
+            &lt;h2&gt;7. Cookies e rastreamento&lt;/h2&gt;
+            &lt;p&gt;
+                O site n&#227;o usa cookies de publicidade nem ferramentas de an&#225;lise ou rastreamento de visitantes, e n&#227;o
+                grava os dados da triagem no seu navegador.
+            &lt;/p&gt;
+
+            &lt;h2&gt;8. Seus direitos&lt;/h2&gt;
+            &lt;p&gt;
+                Voc&#234; pode pedir, a qualquer momento: confirma&#231;&#227;o de que tratamos seus dados, acesso, corre&#231;&#227;o,
+                elimina&#231;&#227;o dos dados desnecess&#225;rios ou tratados sem base legal, informa&#231;&#245;es sobre com quem os
+                compartilhamos e a revoga&#231;&#227;o de consentimentos. Basta escrever para
+                &lt;a href=&quot;mailto:luciogesso18@gmail.com&quot;&gt;luciogesso18@gmail.com&lt;/a&gt;. Voc&#234; tamb&#233;m pode reclamar &#224;
+                Autoridade Nacional de Prote&#231;&#227;o de Dados (ANPD).
+            &lt;/p&gt;
+
+            &lt;h2&gt;9. Seguran&#231;a&lt;/h2&gt;
+            &lt;p&gt;
+                O site &#233; est&#225;tico (n&#227;o possui banco de dados nem &#225;rea de login), confere o formato dos dados digitados,
+                exibe tudo o que voc&#234; escreve apenas como texto e usa cabe&#231;alhos de seguran&#231;a do navegador. Nenhum
+                sistema &#233; totalmente imune a falhas; se houver um incidente relevante, tomaremos as provid&#234;ncias
+                previstas em lei.
+            &lt;/p&gt;
+
+            &lt;h2&gt;10. Altera&#231;&#245;es&lt;/h2&gt;
+            &lt;p&gt;Esta pol&#237;tica pode ser atualizada. A data da &#250;ltima revis&#227;o aparece no topo desta p&#225;gina.&lt;/p&gt;
+
+        &lt;/article&gt;
+    &lt;/main&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+</code></pre></details>
+<details><summary>CSS/lucio_gesso.css</summary><pre><code>/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+
+    /* Compensa o cabe&#231;alho fixo ao navegar pelos links &#226;ncora */
+    scroll-padding-top: var(--header-h);
+
+    -webkit-text-size-adjust: 100%;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+body {
+    font-family: &quot;Segoe UI&quot;, Arial, sans-serif;
+    background: #f7f7f5;
+    color: #242424;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   VARI&#193;VEIS
+========================= */
+
+:root {
+    --branco: #ffffff;
+    --fundo: #f7f7f5;
+    --cinza-claro: #eeeeeb;
+    --cinza: #666666;           /* contraste AA sobre o fundo claro */
+    --grafite: #222222;
+    --preto: #111111;
+    --dourado: #b79b67;
+    --dourado-hover: #9e814d;
+    --dourado-texto: #84693a;   /* dourado escuro p/ texto pequeno (contraste AA) */
+
+    --sombra:
+        0 15px 40px rgba(0, 0, 0, 0.08);
+
+    --transicao: 0.3s ease;
+
+    --header-h: 114px;          /* logo 170px (113px de altura) + borda */
+    --gap-cards: 22px;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid #e8e8e5;
+
+    transition:
+        background .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+header.ativo {
+    background: rgba(255, 255, 255, .98);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .08);
+    border-bottom-color: transparent;
+}
+
+header .container {
+    min-height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: clamp(16px, 2vw, 40px);
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    flex-shrink: 0;
+}
+
+.logo a {
+    display: block;
+}
+
+.logo img {
+    width: 170px;
+    height: auto;
+    display: block;
+}
+
+
+/* =========================
+   MENU
+========================= */
+
+nav ul {
+    list-style: none;
+
+    display: flex;
+    align-items: center;
+
+    gap: clamp(18px, 2.4vw, 32px);
+}
+
+nav a {
+    position: relative;
+
+    color: var(--grafite);
+
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: var(--transicao);
+}
+
+nav a::after {
+    content: &quot;&quot;;
+
+    position: absolute;
+
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--dourado);
+
+    transition: var(--transicao);
+}
+
+nav a:hover {
+    color: var(--dourado-hover);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a.active {
+    color: var(--dourado-texto);
+}
+
+nav a.active::after {
+    width: 100%;
+}
+
+
+/* =========================
+   BOT&#213;ES
+========================= */
+
+.btn-header,
+.btn-principal {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 46px;
+    padding: 13px 24px;
+
+    max-width: 100%;
+
+    border-radius: 5px;
+
+    background: var(--grafite);
+
+    color: var(--branco);
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+
+    text-align: center;
+
+    transition: var(--transicao);
+}
+
+.btn-header {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.btn-header:hover,
+.btn-principal:hover {
+    background: var(--dourado);
+}
+
+/* Eleva&#231;&#227;o s&#243; onde existe hover real (evita &quot;hover preso&quot; no toque) */
+@media (hover: hover) {
+
+    .btn-header:hover,
+    .btn-principal:hover {
+        transform: translateY(-3px);
+
+        box-shadow:
+            0 8px 20px
+            rgba(183, 155, 103, 0.25);
+    }
+
+}
+
+.btn-principal .icone {
+    font-size: 17px;
+}
+
+
+/* =========================
+   HERO
+   (imagem de fundo + degrad&#234;; uma &#250;nica defini&#231;&#227;o)
+========================= */
+
+#inicio {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 620px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 80px 0;
+
+    background: #f7f7f5;
+}
+
+#inicio .container {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 70px;
+}
+
+/* Imagem de fundo (estende-se acima do hero para o parallax n&#227;o deixar v&#227;o) */
+#inicio .hero-imagem {
+    position: absolute;
+    top: -140px;
+    right: 0;
+
+    width: 70%;
+    height: calc(100% + 140px);
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 0;
+    opacity: 1;
+
+    will-change: transform;
+
+    transition: opacity .8s ease;
+}
+
+/* Degrad&#234; claro &#224; esquerda, imagem vis&#237;vel &#224; direita */
+#inicio::before {
+    content: &quot;&quot;;
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        #f7f7f5 0%,
+        #f7f7f5 25%,
+        rgba(247, 247, 245, 0.95) 38%,
+        rgba(247, 247, 245, 0.75) 50%,
+        rgba(247, 247, 245, 0.35) 65%,
+        rgba(247, 247, 245, 0) 82%
+    );
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+/* =========================
+   TEXTO HERO
+========================= */
+
+.hero-texto {
+    max-width: 560px;
+}
+
+.hero-texto h1 {
+    margin-bottom: 24px;
+
+    color: var(--preto);
+
+    font-size: clamp(2rem, 1.1rem + 4.2vw, 4.25rem);
+
+    line-height: 1.08;
+
+    font-weight: 700;
+
+    letter-spacing: -0.03em;
+
+    overflow-wrap: break-word;
+}
+
+.hero-texto h1::after {
+    content: &quot;&quot;;
+
+    display: block;
+
+    width: 70px;
+    height: 4px;
+
+    margin-top: 25px;
+
+    background: var(--dourado);
+}
+
+.hero-texto p {
+    max-width: 480px;
+
+    margin-bottom: 35px;
+
+    color: var(--cinza);
+
+    font-size: clamp(16px, 1.4vw + 10px, 18px);
+}
+
+
+/* =========================
+   SE&#199;&#213;ES
+========================= */
+
+section {
+    padding: clamp(56px, 8vw, 100px) 0;
+}
+
+section h2 {
+    margin-bottom: clamp(32px, 5vw, 50px);
+
+    color: var(--preto);
+
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.375rem);
+
+    line-height: 1.2;
+
+    text-align: center;
+
+    letter-spacing: -0.03em;
+
+    overflow-wrap: break-word;
+}
+
+section h2::after {
+    content: &quot;&quot;;
+
+    display: block;
+
+    width: 50px;
+    height: 3px;
+
+    margin: 15px auto 0;
+
+    background: var(--dourado);
+}
+
+
+/* =========================
+   SERVI&#199;OS
+========================= */
+
+#servicos {
+    background: var(--branco);
+}
+
+/* Flex centralizado: com 5 cards a &#250;ltima linha fica centralizada
+   (3 + 2 no desktop, 2 + 2 + 1 no tablet, 1 por linha no celular) */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: var(--gap-cards);
+}
+
+.card {
+    flex: 0 1 calc((100% - 2 * var(--gap-cards)) / 3);
+
+    min-width: 0;
+    min-height: 240px;
+
+    padding: 32px 26px;
+
+    background: var(--fundo);
+
+    border: 1px solid #e7e7e3;
+
+    border-radius: 8px;
+
+    transition: var(--transicao);
+}
+
+.card:hover {
+    background: var(--branco);
+
+    border-color: var(--dourado);
+
+    box-shadow: var(--sombra);
+}
+
+@media (hover: hover) {
+
+    .card.mostrar:hover {
+        transform: translateY(-8px);
+    }
+
+}
+
+.card h3 {
+    margin-bottom: 18px;
+
+    color: var(--grafite);
+
+    font-size: 21px;
+
+    overflow-wrap: break-word;
+}
+
+.card h3::before {
+    content: &quot;&quot;;
+
+    display: block;
+
+    width: 35px;
+    height: 3px;
+
+    margin-bottom: 20px;
+
+    background: var(--dourado);
+}
+
+.card p {
+    color: var(--cinza);
+
+    font-size: 15px;
+}
+
+
+/* =========================
+   SOBRE
+========================= */
+
+#sobre {
+    background: var(--fundo);
+}
+
+#sobre .container {
+    max-width: 850px;
+}
+
+#sobre p {
+    color: var(--cinza);
+
+    font-size: clamp(16px, 1.4vw + 10px, 18px);
+
+    text-align: center;
+}
+
+
+/* =========================
+   TRABALHOS (SE&#199;&#195;O)
+========================= */
+
+#portfolio {
+    background: var(--branco);
+}
+
+
+/* =========================
+   CONTATO
+========================= */
+
+#contato {
+    background:
+        linear-gradient(
+            135deg,
+            #222222,
+            #111111
+        );
+
+    color: var(--branco);
+
+    text-align: center;
+}
+
+#contato h2 {
+    color: var(--branco);
+}
+
+#contato p {
+    margin-bottom: 10px;
+
+    color: #cccccc;
+
+    font-size: 17px;
+}
+
+#contato strong {
+    color: var(--dourado);
+}
+
+#contato .btn-principal {
+    margin-top: 25px;
+
+    background: var(--dourado);
+
+    color: var(--preto);
+}
+
+#contato .btn-principal:hover {
+    background: var(--branco);
+
+    color: var(--grafite);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    padding: 65px 0 0;
+
+    background: #1f1f1f;
+
+    color: var(--branco);
+}
+
+.footer-content {
+    display: grid;
+
+    /* minmax(0, …) permite que as colunas encolham sem estourar a tela */
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1.4fr);
+
+    gap: 35px;
+
+    align-items: start;
+}
+
+
+/* =========================
+   IDENTIDADE
+========================= */
+
+.footer-brand img {
+    width: 170px;
+    height: auto;
+
+    margin-bottom: 20px;
+
+    /* o arquivo do logo tem fundo branco: cantos arredondados o tornam um &quot;selo&quot; no rodap&#233; escuro */
+    border-radius: 8px;
+}
+
+.footer-brand p {
+    max-width: 280px;
+
+    color: #a9a9a9;
+
+    line-height: 1.7;
+
+    font-size: 15px;
+}
+
+
+/* =========================
+   T&#205;TULOS
+========================= */
+
+.footer h3 {
+    margin-bottom: 22px;
+
+    color: var(--dourado);
+
+    font-size: 18px;
+
+    font-weight: 600;
+}
+
+
+/* =========================
+   LINKS
+========================= */
+
+.footer-links a {
+    display: block;
+
+    margin-bottom: 13px;
+
+    color: #bdbdbd;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    transition: var(--transicao);
+}
+
+.footer-links a:hover {
+    color: var(--dourado);
+}
+
+
+/* =========================
+   TEXTOS
+========================= */
+
+.footer-links p {
+    margin-bottom: 12px;
+
+    color: #bdbdbd;
+
+    font-size: 15px;
+}
+
+
+/* =========================
+   CONTATOS
+========================= */
+
+.footer-contact a {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    overflow-wrap: anywhere;
+
+    margin-bottom: 15px;
+
+    color: #bdbdbd;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    line-height: 1.5;
+
+    transition: var(--transicao);
+}
+
+.footer-contact a:hover {
+    color: var(--dourado);
+}
+
+.footer-contact .icone {
+    width: 20px;
+
+    margin-top: 4px;
+
+    color: var(--dourado);
+
+    font-size: 17px;
+}
+
+
+/* =========================
+   COPYRIGHT
+========================= */
+
+.footer-bottom {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 100%;
+
+    margin-top: 55px;
+
+    padding: 22px 0;
+
+    border-top:
+        1px solid
+        rgba(255, 255, 255, 0.12);
+
+    text-align: center;
+}
+
+.footer-bottom .copyright {
+    margin: 0;
+
+    color: #777777;
+
+    font-size: 13px;
+
+    text-align: center;
+}
+
+
+/* =========================
+   BOT&#195;O FLUTUANTE TRIAGEM
+========================= */
+
+.triagem-btn {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    z-index: 1001;
+
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--dourado);
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    font-size: 26px;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0, 0, 0, 0.25);
+
+    transition: var(--transicao);
+}
+
+.triagem-btn:hover {
+    background: var(--dourado-hover);
+
+    transform: scale(1.08);
+}
+
+.triagem-btn .icone {
+    position: absolute;
+
+    transition:
+        opacity .25s ease,
+        transform .25s ease;
+}
+
+#triagemIconFechar {
+    opacity: 0;
+    transform: rotate(-90deg) scale(.6);
+}
+
+.triagem-btn.aberto #triagemIconAbrir {
+    opacity: 0;
+    transform: rotate(90deg) scale(.6);
+}
+
+.triagem-btn.aberto #triagemIconFechar {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+}
+
+
+/* =========================
+   PAINEL DE TRIAGEM
+========================= */
+
+.triagem-painel {
+    position: fixed;
+
+    right: 25px;
+    bottom: 95px;
+
+    z-index: 1000;
+
+    width: 360px;
+    max-width: calc(100vw - 40px);
+
+    height: 500px;
+    max-height: calc(100vh - 140px);
+    max-height: calc(100dvh - 140px);
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--branco);
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 20px 55px
+        rgba(0, 0, 0, 0.25);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(.97);
+
+    transform-origin: bottom right;
+
+    transition:
+        opacity .3s ease,
+        transform .3s ease,
+        visibility .3s ease;
+}
+
+.triagem-painel.mostrar {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.triagem-header {
+    padding: 18px 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    background:
+        linear-gradient(
+            135deg,
+            #222222,
+            #111111
+        );
+
+    color: var(--branco);
+}
+
+.triagem-encerrar {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 7px 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+
+    background: transparent;
+
+    color: #cccccc;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: var(--transicao);
+}
+
+.triagem-encerrar:hover {
+    border-color: var(--dourado);
+
+    color: var(--dourado);
+}
+
+.triagem-header-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.triagem-header-info strong {
+    font-size: 16px;
+}
+
+.triagem-header-info span {
+    margin-top: 3px;
+
+    color: var(--dourado);
+
+    font-size: 12.5px;
+}
+
+.triagem-corpo {
+    flex: 1;
+
+    padding: 18px;
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    background: var(--fundo);
+}
+
+.triagem-msg {
+    max-width: 82%;
+
+    overflow-wrap: anywhere;
+
+    padding: 10px 14px;
+
+    border-radius: 14px;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    animation: triagemEntrada .25s ease;
+}
+
+.triagem-msg.bot {
+    align-self: flex-start;
+
+    background: var(--branco);
+
+    color: var(--grafite);
+
+    border: 1px solid #e7e7e3;
+
+    border-bottom-left-radius: 4px;
+}
+
+.triagem-msg.usuario {
+    align-self: flex-end;
+
+    background: var(--dourado);
+
+    color: var(--preto);
+
+    border-bottom-right-radius: 4px;
+}
+
+.triagem-msg.resumo {
+    align-self: stretch;
+
+    max-width: 100%;
+
+    background: var(--branco);
+
+    border: 1px solid var(--dourado);
+}
+
+.triagem-msg.resumo ul {
+    margin-top: 8px;
+
+    padding-left: 18px;
+}
+
+.triagem-msg.resumo li {
+    margin-bottom: 4px;
+}
+
+.triagem-rodape {
+    padding: 14px 16px;
+
+    background: var(--branco);
+
+    border-top: 1px solid #e7e7e3;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.triagem-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.triagem-opcao {
+    padding: 9px 16px;
+
+    border: 1px solid var(--dourado);
+    border-radius: 20px;
+
+    background: var(--branco);
+
+    color: var(--dourado-hover);
+
+    font-size: 13.5px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: var(--transicao);
+}
+
+.triagem-opcao:hover {
+    background: var(--dourado);
+
+    color: var(--branco);
+}
+
+.triagem-input-linha {
+    display: flex;
+
+    gap: 8px;
+}
+
+.triagem-input-linha input {
+    flex: 1;
+
+    padding: 11px 14px;
+
+    border: 1px solid #d8d8d3;
+    border-radius: 20px;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: var(--transicao);
+}
+
+.triagem-input-linha input:focus {
+    border-color: var(--dourado);
+}
+
+.triagem-input-linha button {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--grafite);
+
+    color: var(--branco);
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 15px;
+
+    transition: var(--transicao);
+}
+
+.triagem-input-linha button:hover {
+    background: var(--dourado);
+}
+
+.triagem-acoes-finais {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.triagem-acoes-finais button {
+    padding: 11px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    transition: var(--transicao);
+}
+
+.triagem-btn-whatsapp {
+    background: #25d366;
+    color: #ffffff;
+}
+
+.triagem-btn-whatsapp:hover {
+    background: #1fb655;
+}
+
+
+@keyframes triagemEntrada {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================
+   ANIMA&#199;&#213;ES DE ENTRADA
+========================= */
+
+.hero-texto,
+.hero-imagem,
+.card,
+section h2,
+.footer-brand,
+.footer-links,
+.footer-contact {
+
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.hero-texto.mostrar,
+.hero-imagem.mostrar,
+.card.mostrar,
+section h2.mostrar,
+.footer-brand.mostrar,
+.footer-links.mostrar,
+.footer-contact.mostrar {
+
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================
+   LAZY LOADING (fora do carrossel)
+========================= */
+
+img {
+    opacity: 0;
+    transform: scale(.96);
+    transition:
+        opacity .7s ease,
+        transform .7s ease;
+}
+
+img.imagem-visivel {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Imagens do carrossel N&#195;O entram no lazy loading */
+.carrossel-slide img {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+
+/* =========================
+   BOT&#195;O VOLTAR AO TOPO
+========================= */
+
+.btn-topo {
+    position: fixed;
+
+    right: 25px;
+    bottom: 100px;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    background: var(--grafite);
+    color: #fff;
+
+    /* borda sutil: o bot&#227;o continua vis&#237;vel sobre o rodap&#233; escuro */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+
+    box-shadow: var(--sombra);
+
+    z-index: 998;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+
+    transition: all .35s ease;
+}
+
+.btn-topo.mostrar {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.btn-topo:hover {
+    background: var(--dourado);
+    transform: translateY(-5px);
+}
+
+
+/* =========================
+   KEYFRAMES
+========================= */
+
+@keyframes pulseWhatsapp {
+
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+
+}
+
+
+/* ==========================================================
+   CARROSSEL ESTILO STORIES
+========================================================== */
+
+.carrossel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+
+    touch-action: pan-y;
+}
+
+/* Viewport vertical — combina com fotos de celular */
+.carrossel-viewport {
+    overflow: hidden;              /* esconde o que sai da tela */
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 10;         /* formato panor&#226;mico da &quot;janela&quot; */
+    max-height: 520px;
+}
+
+.carrossel-track {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+    will-change: transform;
+    /* O transform ser&#225; calculado em % no JS */
+}
+
+/* Cada slide ocupa 60% da largura */
+.carrossel-slide {
+    flex: 0 0 60%;
+    height: 100%;
+    padding: 0 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        transform 0.7s ease,
+        opacity 0.7s ease,
+        filter 0.7s ease;
+
+    opacity: 0.4;
+    filter: blur(6px) brightness(0.7);
+    transform: scale(0.85);
+}
+
+/* 👇 Imagem SEM faixas pretas — agora cobre o slide */
+.carrossel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;             /* preenche sem sobras */
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    display: block;
+
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Slide ATIVO — n&#237;tido, grande, com moldura dourada */
+.carrossel-slide.ativo {
+    opacity: 1;
+    filter: blur(0) brightness(1);
+    transform: scale(1);
+    z-index: 2;
+}
+
+.carrossel-slide.ativo img {
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.35),
+        0 0 0 3px var(--dourado);
+}
+
+/* Bot&#245;es */
+.carrossel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--grafite);
+    font-size: 16px;
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    transition: var(--transicao);
+}
+
+.carrossel-btn:hover {
+    background: var(--dourado);
+    color: var(--branco);
+    transform: translateY(-50%) scale(1.08);
+}
+
+.carrossel-prev { left: 30px; }
+.carrossel-next { right: 30px; }
+
+/* Indicadores */
+.carrossel-indicadores {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.carrossel-indicador {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border: none;
+    border-radius: 50%;
+    background: #cfcfcf;
+    cursor: pointer;
+    transition: var(--transicao);
+}
+
+.carrossel-indicador::after {
+    content: &quot;&quot;;
+    position: absolute;
+    inset: -12px -5px;
+}
+
+.carrossel-indicador.ativo {
+    width: 26px;
+    border-radius: 4px;
+    background: var(--dourado);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+
+    .carrossel-viewport {
+        aspect-ratio: 4 / 3;
+        max-height: 420px;
+    }
+
+    .carrossel-slide {
+        flex: 0 0 78%;
+        padding: 0 8px;
+    }
+
+    .carrossel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+
+    .carrossel-prev { left: 12px; }
+    .carrossel-next { right: 12px; }
+}
+
+@media (max-width: 550px) {
+
+    .carrossel-viewport {
+        aspect-ratio: 1 / 1;
+        max-height: 340px;
+    }
+
+    .carrossel-slide { flex: 0 0 85%; }
+
+    .carrossel-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 13px;
+    }
+}
+
+
+/* ==========================================================
+   ACESSIBILIDADE
+========================================================== */
+
+:focus-visible {
+    outline: 3px solid var(--dourado-hover);
+    outline-offset: 3px;
+}
+
+.footer :focus-visible,
+#contato :focus-visible,
+.triagem-header :focus-visible {
+    outline-color: #e2c98f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* ==========================================================
+   MENU MOBILE (bot&#227;o hamb&#250;rguer)
+========================================================== */
+
+.menu-toggle {
+    display: none;
+
+    position: relative;
+
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    border: 1px solid #e1e1dc;
+    border-radius: 8px;
+
+    background: var(--branco);
+
+    cursor: pointer;
+
+    transition: var(--transicao);
+}
+
+.menu-toggle:hover {
+    border-color: var(--dourado);
+}
+
+.menu-toggle-barras,
+.menu-toggle-barras::before,
+.menu-toggle-barras::after {
+    position: absolute;
+
+    width: 22px;
+    height: 2px;
+
+    border-radius: 2px;
+
+    background: var(--grafite);
+
+    transition:
+        transform .3s ease,
+        background .2s ease,
+        top .3s ease;
+}
+
+.menu-toggle-barras {
+    top: 50%;
+    left: 50%;
+
+    margin: -1px 0 0 -11px;
+}
+
+.menu-toggle-barras::before,
+.menu-toggle-barras::after {
+    content: &quot;&quot;;
+
+    left: 0;
+}
+
+.menu-toggle-barras::before {
+    top: -7px;
+}
+
+.menu-toggle-barras::after {
+    top: 7px;
+}
+
+.menu-toggle.aberto .menu-toggle-barras {
+    background: transparent;
+}
+
+.menu-toggle.aberto .menu-toggle-barras::before {
+    top: 0;
+    transform: rotate(45deg);
+}
+
+.menu-toggle.aberto .menu-toggle-barras::after {
+    top: 0;
+    transform: rotate(-45deg);
+}
+
+/* CTA dentro do menu: s&#243; no celular */
+nav .nav-cta {
+    display: none;
+}
+
+
+/* ==========================================================
+   RESPONSIVO
+   Pontos de quebra definidos pelo comportamento real do layout:
+   1100 → rodap&#233; | 960 → menu, hero e cards | 600 → celular
+========================================================== */
+
+/* ---------- Notebooks pequenos / tablets paisagem ---------- */
+@media (max-width: 1100px) {
+
+    .footer-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 40px 35px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-brand p {
+        max-width: 420px;
+    }
+
+}
+
+
+/* ---------- Tablets e abaixo ---------- */
+@media (max-width: 960px) {
+
+    :root {
+        --header-h: 74px;
+    }
+
+    /* Cabe&#231;alho + menu recolh&#237;vel */
+
+    header .container {
+        min-height: var(--header-h);
+    }
+
+    .logo img {
+        width: 110px;
+    }
+
+    .btn-header {
+        margin-left: auto;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        max-height: calc(100vh - var(--header-h));
+        max-height: calc(100dvh - var(--header-h));
+
+        overflow-y: auto;
+
+        background: rgba(255, 255, 255, 0.98);
+
+        border-bottom: 1px solid #e8e8e5;
+
+        box-shadow: 0 18px 30px rgba(0, 0, 0, 0.08);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+
+        transition:
+            opacity .25s ease,
+            transform .25s ease,
+            visibility .25s ease;
+    }
+
+    nav.aberto {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+
+        width: 90%;
+        max-width: 1200px;
+
+        margin: 0 auto;
+        padding: 6px 0 16px;
+    }
+
+    nav li + li {
+        border-top: 1px solid #efefec;
+    }
+
+    nav a {
+        display: block;
+
+        padding: 15px 4px;
+
+        font-size: 16px;
+    }
+
+    nav a::after {
+        display: none;
+    }
+
+    nav a.active {
+        font-weight: 700;
+    }
+
+    /* Hero: imagem de fundo ocupa a largura toda, texto em coluna &#250;nica */
+
+    #inicio {
+        min-height: 560px;
+
+        padding: 56px 0;
+    }
+
+    #inicio .container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #inicio .hero-imagem {
+        width: 100%;
+    }
+
+    #inicio::before {
+        background: linear-gradient(
+            180deg,
+            rgba(247, 247, 245, 0.97) 0%,
+            rgba(247, 247, 245, 0.90) 55%,
+            rgba(247, 247, 245, 0.50) 100%
+        );
+    }
+
+    .hero-texto {
+        max-width: 100%;
+    }
+
+    /* Cards: 2 por linha */
+
+    .card {
+        flex-basis: calc((100% - var(--gap-cards)) / 2);
+    }
+
+}
+
+
+/* ---------- Celulares ---------- */
+@media (max-width: 600px) {
+
+    :root {
+        --gap-cards: 16px;
+    }
+
+    /* O bot&#227;o do cabe&#231;alho passa a existir dentro do menu */
+
+    .btn-header {
+        display: none;
+    }
+
+    .menu-toggle {
+        margin-left: auto;
+    }
+
+    nav .nav-cta {
+        display: block;
+
+        padding: 12px 0 0;
+
+        border-top: none;
+    }
+
+    nav .nav-cta a {
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 9px;
+
+        min-height: 48px;
+        padding: 13px 24px;
+
+        border-radius: 5px;
+
+        background: var(--grafite);
+
+        color: var(--branco);
+
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    nav .nav-cta a:hover {
+        background: var(--dourado);
+
+        color: var(--preto);
+    }
+
+    /* Bot&#245;es de chamada ocupam a largura &#250;til */
+
+    .btn-principal {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    #inicio {
+        min-height: 520px;
+    }
+
+    /* Cards em coluna &#250;nica */
+
+    .card {
+        flex-basis: 100%;
+
+        min-height: 0;
+
+        padding: 26px 22px;
+    }
+
+    .card h3 {
+        font-size: 20px;
+    }
+
+    /* Rodap&#233; em coluna &#250;nica */
+
+    .footer {
+        padding-top: 48px;
+    }
+
+    .footer-content {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 32px;
+    }
+
+    .footer h3 {
+        margin-bottom: 16px;
+    }
+
+    .footer-bottom {
+        margin-top: 32px;
+    }
+
+    /* Bot&#245;es flutuantes */
+
+    .triagem-btn {
+        right: 16px;
+        bottom: 16px;
+
+        width: 56px;
+        height: 56px;
+    }
+
+    .btn-topo {
+        right: 16px;
+        bottom: 84px;
+
+        width: 48px;
+        height: 48px;
+    }
+
+    /* Painel de triagem: quase tela cheia, acima do bot&#227;o flutuante */
+
+    .triagem-painel {
+        right: 12px;
+        left: 12px;
+        bottom: 84px;
+
+        width: auto;
+        max-width: none;
+
+        height: 520px;
+        max-height: calc(100vh - 100px);
+        max-height: calc(100dvh - 100px);
+    }
+
+    .triagem-header {
+        padding: 14px 16px;
+    }
+
+    .triagem-encerrar {
+        min-height: 40px;
+
+        padding: 8px 14px;
+    }
+
+    .triagem-corpo {
+        padding: 14px;
+    }
+
+    .triagem-msg {
+        max-width: 88%;
+    }
+
+    .triagem-opcao {
+        min-height: 44px;
+
+        padding: 10px 16px;
+    }
+
+    /* 16px evita o zoom autom&#225;tico do iOS ao focar o campo */
+
+    .triagem-input-linha input {
+        min-height: 44px;
+
+        font-size: 16px;
+    }
+
+    .triagem-input-linha button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .triagem-acoes-finais button {
+        min-height: 46px;
+    }
+
+    .carrossel-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+}
+
+
+/* ---------- Celulares muito pequenos (≤ 360px) ---------- */
+@media (max-width: 360px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .card {
+        padding: 22px 18px;
+    }
+
+    .triagem-painel {
+        right: 8px;
+        left: 8px;
+    }
+
+}
+
+
+/* ==========================================================
+   &#205;CONES (sprite SVG local — substitui o Font Awesome por CDN)
+========================================================== */
+
+.icone {
+    width: 1em;
+    height: 1em;
+
+    flex: none;
+
+    fill: currentColor;
+
+    vertical-align: -0.125em;
+}
+
+
+/* ==========================================================
+   TRIAGEM — privacidade, estados e campos auxiliares
+========================================================== */
+
+.triagem-privacidade {
+    padding: 8px 18px;
+
+    background: var(--cinza-claro);
+
+    color: var(--cinza);
+
+    font-size: 11.5px;
+
+    line-height: 1.4;
+}
+
+.triagem-privacidade a {
+    color: var(--dourado-texto);
+
+    text-decoration: underline;
+}
+
+.triagem-erro-campo {
+    margin: 0 0 6px;
+
+    color: #8a1c13;
+
+    font-size: 12.5px;
+}
+
+
+/* ==========================================================
+   P&#193;GINA DE TEXTO (pol&#237;tica de privacidade)
+========================================================== */
+
+.pagina-texto {
+    max-width: 780px;
+
+    padding: clamp(32px, 6vw, 64px) 0 clamp(48px, 8vw, 96px);
+
+    color: var(--grafite);
+
+    line-height: 1.7;
+}
+
+.pagina-texto h1 {
+    margin-bottom: 6px;
+
+    font-size: clamp(28px, 4vw, 38px);
+
+    line-height: 1.2;
+}
+
+.pagina-texto h2 {
+    margin: 34px 0 10px;
+
+    font-size: 20px;
+}
+
+.pagina-texto ul {
+    margin: 8px 0 14px;
+
+    padding-left: 22px;
+}
+
+.pagina-texto li {
+    margin-bottom: 6px;
+}
+
+.pagina-texto a {
+    color: var(--dourado-texto);
+
+    text-decoration: underline;
+}
+
+.pagina-texto-data {
+    margin-bottom: 24px;
+
+    color: var(--cinza);
+
+    font-size: 14px;
+}
+
+.footer-bottom .copyright a {
+    color: #b5b5b5;
+
+    text-decoration: underline;
+}
+</code></pre></details>
+<details><summary>JS/lucio_gesso.js</summary><pre><code>/* ==========================================================
+   IMPORTA&#199;&#213;ES
+   (este arquivo &#233; carregado como m&#243;dulo: &lt;script type=&quot;module&quot;&gt;)
+========================================================== */
+
+import {
+    SERVICOS,
+    URGENCIAS,
+    LIMITES,
+    validarNome,
+    validarLocal,
+    validarTelefone
+} from &quot;./triagem-validacao.mjs&quot;;
+import { montarUrlWhatsapp } from &quot;./triagem-whatsapp.mjs&quot;;
+
+
+/* ==========================================================
+   LUCIO GESSO
+   script.js
+========================================================== */
+
+
+/* ==========================================================
+   CONFIGURA&#199;&#213;ES
+========================================================== */
+
+const prefersReducedMotion =
+    window.matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches;
+
+const CONFIG = {
+
+    scrollOffset: 120,
+
+    whatsappOffset: 350,
+
+    topButtonOffset: 500,
+
+    animationDelay: 150,
+
+    parallaxSpeed: 0.15,
+
+};
+
+
+/* ==========================================================
+   ELEMENTOS
+========================================================== */
+
+const elements = {
+
+    header: document.querySelector(&quot;header&quot;),
+    heroTexto: document.querySelector(&quot;.hero-texto&quot;),
+    heroImagem: document.querySelector(&quot;.hero-imagem&quot;),
+    cards: document.querySelectorAll(&quot;.card&quot;),
+    sections: document.querySelectorAll(&quot;section&quot;),
+    navLinks: document.querySelectorAll(&quot;nav a&quot;),
+    titulos: document.querySelectorAll(&quot;h2&quot;)
+
+};
+
+
+/* ==========================================================
+   UTILIDADES
+========================================================== */
+
+const Utils = {
+
+    throttle(callback, delay = 15) {
+
+        let waiting = false;
+
+        return (...args) =&gt; {
+
+            if (waiting) return;
+
+            callback(...args);
+
+            waiting = true;
+
+            setTimeout(() =&gt; {
+
+                waiting = false;
+
+            }, delay);
+
+        };
+
+    }
+
+};
+
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+function updateHeader() {
+
+    elements.header.classList.toggle(
+
+        &quot;ativo&quot;,
+
+        window.scrollY &gt; 60
+
+    );
+
+}
+
+
+/* ==========================================================
+   MENU
+========================================================== */
+
+function updateMenu() {
+
+    let current = &quot;&quot;;
+
+    elements.sections.forEach(section =&gt; {
+
+        if (
+
+            window.scrollY &gt;=
+
+            section.offsetTop - CONFIG.scrollOffset
+
+        ) {
+
+            current = section.id;
+
+        }
+
+    });
+
+    elements.navLinks.forEach(link =&gt; {
+
+        link.classList.toggle(
+
+            &quot;active&quot;,
+
+            link.getAttribute(&quot;href&quot;) === &quot;#&quot; + current
+
+        );
+
+    });
+
+}
+
+/* ==========================================================
+   MENU MOBILE (hamb&#250;rguer)
+========================================================== */
+
+function initMobileMenu() {
+
+    const toggle = document.getElementById(&quot;menuToggle&quot;);
+    const menu = document.getElementById(&quot;menuPrincipal&quot;);
+
+    if (!toggle || !menu) return;
+
+    const breakpoint = window.matchMedia(&quot;(max-width: 960px)&quot;);
+
+    function abrir() {
+        menu.classList.add(&quot;aberto&quot;);
+        toggle.classList.add(&quot;aberto&quot;);
+        toggle.setAttribute(&quot;aria-expanded&quot;, &quot;true&quot;);
+        toggle.setAttribute(&quot;aria-label&quot;, &quot;Fechar menu&quot;);
+    }
+
+    function fechar(devolverFoco = false) {
+        menu.classList.remove(&quot;aberto&quot;);
+        toggle.classList.remove(&quot;aberto&quot;);
+        toggle.setAttribute(&quot;aria-expanded&quot;, &quot;false&quot;);
+        toggle.setAttribute(&quot;aria-label&quot;, &quot;Abrir menu&quot;);
+        if (devolverFoco) toggle.focus();
+    }
+
+    toggle.addEventListener(&quot;click&quot;, () =&gt; {
+        if (menu.classList.contains(&quot;aberto&quot;)) {
+            fechar();
+        } else {
+            abrir();
+        }
+    });
+
+    /* Fecha ao escolher um link */
+    menu.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (event.target.closest(&quot;a&quot;)) fechar();
+    });
+
+    /* Esc fecha e devolve o foco ao bot&#227;o */
+    document.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; menu.classList.contains(&quot;aberto&quot;)) {
+            fechar(true);
+        }
+    });
+
+    /* Clique/toque fora do cabe&#231;alho fecha */
+    document.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (
+            menu.classList.contains(&quot;aberto&quot;) &amp;&amp;
+            !event.target.closest(&quot;header&quot;)
+        ) {
+            fechar();
+        }
+    });
+
+    /* Ao voltar para o layout de desktop, reseta o estado */
+    breakpoint.addEventListener(&quot;change&quot;, (event) =&gt; {
+        if (!event.matches) fechar();
+    });
+
+}
+
+
+/* ==========================================================
+   PARALLAX
+========================================================== */
+
+function updateParallax() {
+
+    if (!elements.heroImagem || prefersReducedMotion) return;
+
+    elements.heroImagem.style.transform =
+
+        `translateY(${window.scrollY * CONFIG.parallaxSpeed}px)`;
+
+}
+
+
+/* ==========================================================
+   SCROLL GLOBAL
+========================================================== */
+
+const handleScroll = Utils.throttle(() =&gt; {
+
+    updateHeader();
+
+    updateMenu();
+
+    updateParallax();
+
+});
+
+
+/* ==========================================================
+   HERO
+========================================================== */
+
+function initHero() {
+
+    window.addEventListener(&quot;load&quot;, () =&gt; {
+
+        elements.heroTexto?.classList.add(&quot;mostrar&quot;);
+
+        elements.heroImagem?.classList.add(&quot;mostrar&quot;);
+
+    });
+
+}
+
+
+/* ==========================================================
+   OBSERVER PADR&#195;O
+========================================================== */
+
+function createObserver(callback, threshold = 0.2) {
+
+    return new IntersectionObserver(callback, {
+
+        threshold
+
+    });
+
+}
+
+
+/* ==========================================================
+   CARDS
+========================================================== */
+
+function initCards() {
+
+    const observer = createObserver((entries) =&gt; {
+
+        entries.forEach((entry, index) =&gt; {
+
+            if (!entry.isIntersecting) return;
+
+            setTimeout(() =&gt; {
+
+                entry.target.classList.add(&quot;mostrar&quot;);
+
+            }, index * CONFIG.animationDelay);
+
+        });
+
+    });
+
+    elements.cards.forEach(card =&gt; observer.observe(card));
+
+}
+
+
+/* ==========================================================
+   T&#205;TULOS
+========================================================== */
+
+function initTitles() {
+
+    const observer = createObserver((entries) =&gt; {
+
+        entries.forEach(entry =&gt; {
+
+            if (!entry.isIntersecting) return;
+
+            entry.target.classList.add(&quot;mostrar&quot;);
+
+        });
+
+    }, 0.3);
+
+    elements.titulos.forEach(titulo =&gt; {
+
+        observer.observe(titulo);
+
+    });
+
+}
+
+
+/* ==========================================================
+   REVELAR ELEMENTOS
+========================================================== */
+
+function initReveal() {
+
+    const revealElements = document.querySelectorAll(`
+
+        section,
+
+        .footer-brand,
+
+        .footer-links,
+
+        .footer-contact
+
+    `);
+
+    const observer = createObserver((entries) =&gt; {
+
+        entries.forEach(entry =&gt; {
+
+            if (!entry.isIntersecting) return;
+
+            entry.target.classList.add(&quot;mostrar&quot;);
+
+        });
+
+    }, 0.15);
+
+    revealElements.forEach(element =&gt; {
+
+        observer.observe(element);
+
+    });
+
+}
+
+
+/* ==========================================================
+   LAZY LOADING
+========================================================== */
+
+function initLazyLoading() {
+
+    /* Ignora as imagens do carrossel */
+    const imagens = document.querySelectorAll(&quot;img:not(.carrossel-slide img)&quot;);
+
+    const observer = createObserver((entries, obs) =&gt; {
+
+        entries.forEach(entry =&gt; {
+
+            if (!entry.isIntersecting) return;
+
+            entry.target.loading = &quot;lazy&quot;;
+
+            entry.target.classList.add(&quot;imagem-visivel&quot;);
+
+            obs.unobserve(entry.target);
+
+        });
+
+    }, 0.15);
+
+    imagens.forEach(img =&gt; {
+
+        observer.observe(img);
+
+    });
+
+}
+
+
+/* ==========================================================
+   BOT&#195;O VOLTAR AO TOPO
+========================================================== */
+
+function initBackToTop() {
+
+    const button = document.createElement(&quot;button&quot;);
+
+    button.className = &quot;btn-topo&quot;;
+
+    button.type = &quot;button&quot;;
+
+    button.setAttribute(&quot;aria-label&quot;, &quot;Voltar ao topo&quot;);
+
+    button.appendChild(criarIcone(&quot;chevron-up&quot;));
+
+    document.body.appendChild(button);
+
+    function update() {
+
+        button.classList.toggle(
+
+            &quot;mostrar&quot;,
+
+            window.scrollY &gt; CONFIG.topButtonOffset
+
+        );
+
+    }
+
+    button.addEventListener(&quot;click&quot;, () =&gt; {
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: &quot;smooth&quot;
+
+        });
+
+    });
+
+    window.addEventListener(&quot;scroll&quot;, update);
+
+}
+
+
+/* ==========================================================
+   CONTADOR AUTOM&#193;TICO
+========================================================== */
+
+function initCounter() {
+
+    const inicio = 2001;
+
+    const anos = new Date().getFullYear() - inicio;
+
+    document.querySelectorAll(&quot;.anos&quot;).forEach(item =&gt; {
+
+        item.textContent = anos;
+
+    });
+
+}
+
+
+
+
+/* ==========================================================
+   CARROSSEL INFINITO
+========================================================== */
+
+function initCarrossel() {
+
+    const carrossel = document.querySelector(&quot;.carrossel&quot;);
+    if (!carrossel) return;
+
+    const viewport = carrossel.querySelector(&quot;.carrossel-viewport&quot;);
+    const track = carrossel.querySelector(&quot;.carrossel-track&quot;);
+    const indicadoresBox = carrossel.querySelector(&quot;.carrossel-indicadores&quot;);
+
+    const slidesOriginais = Array.from(
+        track.querySelectorAll(&quot;.carrossel-slide&quot;)
+    );
+
+    const total = slidesOriginais.length;
+
+    if (total &lt; 2) return;
+
+    let index = 1;
+    let autoplay;
+    let startX = 0;
+    let animando = false;
+
+    const intervalo = 5000;
+
+    /* Limpa indicadores anteriores */
+    indicadoresBox.replaceChildren();
+
+    /* Clona a &#250;ltima imagem para o in&#237;cio */
+    const cloneUltimo = slidesOriginais[total - 1].cloneNode(true);
+
+    /* Clona a primeira imagem para o final */
+    const clonePrimeiro = slidesOriginais[0].cloneNode(true);
+
+    cloneUltimo.classList.add(&quot;carrossel-clone&quot;);
+    clonePrimeiro.classList.add(&quot;carrossel-clone&quot;);
+
+    cloneUltimo.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+    clonePrimeiro.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+
+    track.insertBefore(cloneUltimo, slidesOriginais[0]);
+    track.appendChild(clonePrimeiro);
+
+    const slides = Array.from(
+        track.querySelectorAll(&quot;.carrossel-slide&quot;)
+    );
+
+    /* Cria os indicadores das imagens originais */
+    slidesOriginais.forEach((_, i) =&gt; {
+
+        const dot = document.createElement(&quot;button&quot;);
+
+        dot.className =
+            &quot;carrossel-indicador&quot; + (i === 0 ? &quot; ativo&quot; : &quot;&quot;);
+
+        dot.setAttribute(&quot;aria-label&quot;, `Ir para imagem ${i + 1}`);
+
+        dot.addEventListener(&quot;click&quot;, () =&gt; {
+            irPara(i + 1);
+            reiniciarAutoplay();
+        });
+
+        indicadoresBox.appendChild(dot);
+
+    });
+
+    const dots = Array.from(
+        indicadoresBox.querySelectorAll(&quot;.carrossel-indicador&quot;)
+    );
+
+    /* &#205;ndice do slide original correspondente */
+    function indiceReal() {
+        if (index === 0) return total - 1;
+        if (index === total + 1) return 0;
+
+        return index - 1;
+    }
+
+    /* Atualiza destaque e indicadores */
+    function atualizarClasses() {
+
+        slides.forEach((slide, i) =&gt; {
+            slide.classList.toggle(&quot;ativo&quot;, i === index);
+        });
+
+        const real = indiceReal();
+
+        dots.forEach((dot, i) =&gt; {
+            dot.classList.toggle(&quot;ativo&quot;, i === real);
+        });
+
+    }
+
+    /* Centraliza o slide atual */
+    function centralizar(animar = true) {
+
+        const slideAtivo = slides[index];
+
+        if (!slideAtivo) return;
+
+        const deslocamento =
+            slideAtivo.offsetLeft +
+            slideAtivo.offsetWidth / 2 -
+            viewport.clientWidth / 2;
+
+        track.style.transition = animar
+            ? &quot;transform 0.7s cubic-bezier(0.65, 0, 0.35, 1)&quot;
+            : &quot;none&quot;;
+
+        track.style.transform = `translateX(-${deslocamento}px)`;
+
+    }
+
+    function atualizar(animar = true) {
+        atualizarClasses();
+        centralizar(animar);
+    }
+
+    function irPara(novoIndex) {
+
+        if (animando) return;
+
+        index = novoIndex;
+        animando = true;
+
+        atualizar(true);
+
+    }
+
+    function proximo() {
+        irPara(index + 1);
+    }
+
+    function anterior() {
+        irPara(index - 1);
+    }
+
+    /* Quando termina a anima&#231;&#227;o, reposiciona nos slides originais */
+    track.addEventListener(&quot;transitionend&quot;, (event) =&gt; {
+
+        if (event.propertyName !== &quot;transform&quot;) return;
+
+        if (index === 0) {
+            index = total;
+            atualizar(false);
+        } else if (index === total + 1) {
+            index = 1;
+            atualizar(false);
+        }
+
+        animando = false;
+
+    });
+
+    /* Setas */
+    carrossel.querySelector(&quot;.carrossel-next&quot;)
+        ?.addEventListener(&quot;click&quot;, () =&gt; {
+            proximo();
+            reiniciarAutoplay();
+        });
+
+    carrossel.querySelector(&quot;.carrossel-prev&quot;)
+        ?.addEventListener(&quot;click&quot;, () =&gt; {
+            anterior();
+            reiniciarAutoplay();
+        });
+
+    /* Autoplay */
+    function iniciarAutoplay() {
+        clearInterval(autoplay);
+        if (prefersReducedMotion) return;
+        autoplay = setInterval(proximo, intervalo);
+    }
+
+    function reiniciarAutoplay() {
+        iniciarAutoplay();
+    }
+
+    carrossel.addEventListener(&quot;mouseenter&quot;, () =&gt; {
+        clearInterval(autoplay);
+    });
+
+    carrossel.addEventListener(&quot;mouseleave&quot;, iniciarAutoplay);
+
+    /* Navega&#231;&#227;o por toque no celular */
+    carrossel.addEventListener(&quot;touchstart&quot;, (event) =&gt; {
+        startX = event.touches[0].clientX;
+    }, { passive: true });
+
+    carrossel.addEventListener(&quot;touchend&quot;, (event) =&gt; {
+
+        const diferenca = startX - event.changedTouches[0].clientX;
+
+        if (Math.abs(diferenca) &gt; 50) {
+            if (diferenca &gt; 0) {
+                proximo();
+            } else {
+                anterior();
+            }
+            reiniciarAutoplay();
+        }
+
+    });
+
+    /* Recalcula ao mudar o tamanho da tela */
+    window.addEventListener(&quot;resize&quot;, () =&gt; {
+        atualizar(false);
+    });
+
+    /* Espera as imagens carregarem */
+    const imagens = Array.from(track.querySelectorAll(&quot;img&quot;));
+
+    Promise.all(imagens.map(img =&gt; {
+
+        if (img.complete) return Promise.resolve();
+
+        return new Promise(resolve =&gt; {
+            img.addEventListener(&quot;load&quot;, resolve, { once: true });
+            img.addEventListener(&quot;error&quot;, resolve, { once: true });
+        });
+
+    })).then(() =&gt; {
+        atualizar(false);
+        iniciarAutoplay();
+    });
+
+    /* Acessibilidade: regi&#227;o nomeada, slides identificados, pausa e teclado */
+    carrossel.setAttribute(&quot;role&quot;, &quot;region&quot;);
+    carrossel.setAttribute(&quot;aria-roledescription&quot;, &quot;carrossel&quot;);
+    carrossel.setAttribute(&quot;aria-label&quot;, &quot;Fotos de trabalhos realizados&quot;);
+
+    slidesOriginais.forEach((slide, i) =&gt; {
+        slide.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        slide.setAttribute(&quot;aria-roledescription&quot;, &quot;slide&quot;);
+        slide.setAttribute(&quot;aria-label&quot;, `${i + 1} de ${total}`);
+    });
+
+    /* Pausa enquanto h&#225; foco dentro do carrossel e quando a aba fica oculta */
+    carrossel.addEventListener(&quot;focusin&quot;, () =&gt; clearInterval(autoplay));
+    carrossel.addEventListener(&quot;focusout&quot;, iniciarAutoplay);
+
+    document.addEventListener(&quot;visibilitychange&quot;, () =&gt; {
+        if (document.hidden) clearInterval(autoplay);
+        else iniciarAutoplay();
+    });
+
+    carrossel.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;ArrowRight&quot;) { proximo(); reiniciarAutoplay(); }
+        if (event.key === &quot;ArrowLeft&quot;) { anterior(); reiniciarAutoplay(); }
+    });
+
+    /* Inicia na primeira imagem original */
+    atualizar(false);
+
+}
+
+/* ==========================================================
+   TRIAGEM / PR&#201;-ATENDIMENTO (exclusivamente via WhatsApp)
+
+   Seguran&#231;a:
+   - Nada do que o visitante digita &#233; interpretado como HTML:
+     todo texto entra no DOM por textContent / n&#243;s de texto.
+   - Os dados s&#243; existem na p&#225;gina. Nenhuma requisi&#231;&#227;o &#233; feita ao
+     servidor: ao final, o site abre um link wa.me com o texto j&#225;
+     preenchido e quem confirma o envio &#233; o pr&#243;prio visitante.
+   - A valida&#231;&#227;o garante o formato do texto (nome, local, telefone)
+     e evita mensagens quebradas; ela N&#195;O &#233; uma barreira de seguran&#231;a
+     (o navegador est&#225; sob controle do visitante).
+========================================================== */
+
+
+const NS_SVG = &quot;http://www.w3.org/2000/svg&quot;;
+
+function criarIcone(nome) {
+    const svg = document.createElementNS(NS_SVG, &quot;svg&quot;);
+    svg.setAttribute(&quot;class&quot;, &quot;icone&quot;);
+    svg.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+    svg.setAttribute(&quot;focusable&quot;, &quot;false&quot;);
+    const uso = document.createElementNS(NS_SVG, &quot;use&quot;);
+    uso.setAttribute(&quot;href&quot;, `assets/icons.svg#${nome}`);
+    svg.appendChild(uso);
+    return svg;
+}
+
+function criarElemento(tag, classe, texto) {
+    const elemento = document.createElement(tag);
+    if (classe) elemento.className = classe;
+    if (texto !== undefined) elemento.textContent = texto;
+    return elemento;
+}
+
+function initTriagem() {
+
+    const btn = document.getElementById(&quot;triagemBtn&quot;);
+    const painel = document.getElementById(&quot;triagemPainel&quot;);
+    const corpo = document.getElementById(&quot;triagemCorpo&quot;);
+    const rodape = document.getElementById(&quot;triagemRodape&quot;);
+    const botaoEncerrar = document.getElementById(&quot;triagemEncerrar&quot;);
+
+    if (!btn || !painel || !corpo || !rodape) return;
+
+    /* Perguntas do fluxo guiado, em ordem */
+    const perguntas = [
+        {
+            chave: &quot;servico&quot;,
+            tipo: &quot;opcoes&quot;,
+            texto: &quot;Oi! 👋 Sou o assistente da Lucio Gesso. Vamos fazer um pr&#233;-atendimento r&#225;pido. Qual servi&#231;o voc&#234; precisa?&quot;,
+            opcoes: SERVICOS
+        },
+        {
+            chave: &quot;local&quot;,
+            tipo: &quot;texto&quot;,
+            texto: &quot;Legal! Em qual bairro ou cidade fica o local do servi&#231;o?&quot;,
+            placeholder: &quot;Ex: &#193;gua Verde, Curitiba&quot;,
+            validar: validarLocal,
+            maxLength: LIMITES.local.max,
+            autocomplete: &quot;off&quot;
+        },
+        {
+            chave: &quot;urgencia&quot;,
+            tipo: &quot;opcoes&quot;,
+            texto: &quot;Qual a urg&#234;ncia do servi&#231;o?&quot;,
+            opcoes: URGENCIAS
+        },
+        {
+            chave: &quot;nome&quot;,
+            tipo: &quot;texto&quot;,
+            texto: &quot;Perfeito. Qual o seu nome?&quot;,
+            placeholder: &quot;Seu nome&quot;,
+            validar: validarNome,
+            maxLength: LIMITES.nome.max,
+            autocomplete: &quot;name&quot;
+        },
+        {
+            chave: &quot;telefone&quot;,
+            tipo: &quot;texto&quot;,
+            texto: &quot;E um telefone com WhatsApp pra contato?&quot;,
+            placeholder: &quot;(41) 9xxxx-xxxx&quot;,
+            validar: validarTelefone,
+            maxLength: LIMITES.telefone.max,
+            autocomplete: &quot;tel&quot;,
+            inputMode: &quot;tel&quot;
+        }
+    ];
+
+    let etapaAtual = 0;
+    const respostas = {};
+    let iniciado = false;
+    let temporizadorPergunta = null;
+
+    /* --- Abrir / fechar painel (com foco e estados ARIA) --- */
+
+    function painelAberto() {
+        return painel.classList.contains(&quot;mostrar&quot;);
+    }
+
+    function abrirPainel() {
+
+        btn.classList.add(&quot;aberto&quot;);
+        painel.classList.add(&quot;mostrar&quot;);
+        btn.setAttribute(&quot;aria-expanded&quot;, &quot;true&quot;);
+        btn.setAttribute(&quot;aria-label&quot;, &quot;Fechar atendimento&quot;);
+
+        if (!iniciado) {
+            iniciado = true;
+            proximaPergunta();
+        } else {
+            focarPrimeiroControle();
+        }
+    }
+
+    function fecharPainel(devolverFoco = true) {
+
+        btn.classList.remove(&quot;aberto&quot;);
+        painel.classList.remove(&quot;mostrar&quot;);
+        btn.setAttribute(&quot;aria-expanded&quot;, &quot;false&quot;);
+        btn.setAttribute(&quot;aria-label&quot;, &quot;Iniciar atendimento&quot;);
+
+        if (devolverFoco) btn.focus();
+    }
+
+    function focarPrimeiroControle(tentativas = 8) {
+        /* O painel abre com transi&#231;&#227;o de &quot;visibility&quot;: enquanto ela n&#227;o come&#231;a a rodar,
+           o navegador ignora focus() (elemento ainda &quot;invis&#237;vel&quot;). Por isso tentamos de
+           novo, em intervalos curtos, at&#233; o foco realmente entrar no painel. */
+        setTimeout(() =&gt; {
+
+            if (!painelAberto()) return;
+
+            const alvo = rodape.querySelector(&quot;input, button:not(:disabled)&quot;);
+
+            if (!alvo) return;
+
+            alvo.focus();
+
+            if (document.activeElement !== alvo &amp;&amp; tentativas &gt; 1) {
+                focarPrimeiroControle(tentativas - 1);
+            }
+        }, 50);
+    }
+
+    btn.addEventListener(&quot;click&quot;, () =&gt; {
+        if (painelAberto()) {
+            fecharPainel(false);
+        } else {
+            abrirPainel();
+        }
+    });
+
+    /* Esc fecha o painel e devolve o foco ao bot&#227;o que o abriu */
+    document.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; painelAberto()) {
+            fecharPainel(true);
+        }
+    });
+
+    botaoEncerrar?.addEventListener(&quot;click&quot;, () =&gt; {
+
+        clearTimeout(temporizadorPergunta);
+
+        etapaAtual = 0;
+        iniciado = false;
+
+        for (const chave of Object.keys(respostas)) {
+            delete respostas[chave];
+        }
+
+        corpo.replaceChildren();
+        limparRodape();
+
+        fecharPainel(true);
+    });
+
+    /* --- Helpers de mensagem (somente textContent) --- */
+
+    function scrollParaFinal() {
+        corpo.scrollTop = corpo.scrollHeight;
+    }
+
+    function mensagemBot(texto) {
+        corpo.appendChild(criarElemento(&quot;div&quot;, &quot;triagem-msg bot&quot;, texto));
+        scrollParaFinal();
+    }
+
+    function mensagemUsuario(texto) {
+        corpo.appendChild(criarElemento(&quot;div&quot;, &quot;triagem-msg usuario&quot;, texto));
+        scrollParaFinal();
+    }
+
+    function limparRodape() {
+        rodape.replaceChildren();
+    }
+
+    /* --- Renderiza a pergunta atual no rodap&#233; --- */
+
+    function proximaPergunta() {
+
+        if (etapaAtual &gt;= perguntas.length) {
+            mostrarResumo();
+            return;
+        }
+
+        const pergunta = perguntas[etapaAtual];
+
+        mensagemBot(pergunta.texto);
+        limparRodape();
+
+        if (pergunta.tipo === &quot;opcoes&quot;) {
+            renderizarOpcoes(pergunta);
+        } else {
+            renderizarInputTexto(pergunta);
+        }
+
+        if (painelAberto()) focarPrimeiroControle();
+    }
+
+    function renderizarOpcoes(pergunta) {
+
+        const caixa = criarElemento(&quot;div&quot;, &quot;triagem-opcoes&quot;);
+        caixa.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        caixa.setAttribute(&quot;aria-label&quot;, &quot;Escolha uma op&#231;&#227;o&quot;);
+
+        pergunta.opcoes.forEach(opcao =&gt; {
+
+            const botaoOpcao = criarElemento(&quot;button&quot;, &quot;triagem-opcao&quot;, opcao);
+            botaoOpcao.type = &quot;button&quot;;
+
+            botaoOpcao.addEventListener(&quot;click&quot;, () =&gt; {
+                responder(pergunta.chave, opcao);
+            });
+
+            caixa.appendChild(botaoOpcao);
+        });
+
+        rodape.appendChild(caixa);
+    }
+
+    function renderizarInputTexto(pergunta) {
+
+        const erro = criarElemento(&quot;p&quot;, &quot;triagem-erro-campo&quot;);
+        erro.hidden = true;
+        erro.setAttribute(&quot;role&quot;, &quot;alert&quot;);
+
+        const linha = criarElemento(&quot;div&quot;, &quot;triagem-input-linha&quot;);
+
+        const input = document.createElement(&quot;input&quot;);
+        input.type = &quot;text&quot;;
+        input.placeholder = pergunta.placeholder || &quot;Digite sua resposta&quot;;
+        input.maxLength = pergunta.maxLength;
+        input.autocomplete = pergunta.autocomplete || &quot;off&quot;;
+        if (pergunta.inputMode) input.inputMode = pergunta.inputMode;
+        input.setAttribute(&quot;aria-label&quot;, pergunta.texto);
+        input.setAttribute(&quot;enterkeyhint&quot;, &quot;send&quot;);
+
+        const botaoEnviar = criarElemento(&quot;button&quot;);
+        botaoEnviar.type = &quot;button&quot;;
+        botaoEnviar.setAttribute(&quot;aria-label&quot;, &quot;Enviar resposta&quot;);
+        botaoEnviar.appendChild(criarIcone(&quot;arrow-up&quot;));
+
+        function enviar() {
+
+            const resultado = pergunta.validar(input.value);
+
+            if (!resultado.ok) {
+                erro.textContent = resultado.mensagem;
+                erro.hidden = false;
+                input.setAttribute(&quot;aria-invalid&quot;, &quot;true&quot;);
+                input.focus();
+                return;
+            }
+
+            responder(pergunta.chave, resultado.valor);
+        }
+
+        botaoEnviar.addEventListener(&quot;click&quot;, enviar);
+
+        input.addEventListener(&quot;keydown&quot;, e =&gt; {
+            if (e.key === &quot;Enter&quot;) {
+                e.preventDefault();
+                enviar();
+            }
+        });
+
+        input.addEventListener(&quot;input&quot;, () =&gt; {
+            if (!erro.hidden) {
+                erro.hidden = true;
+                input.removeAttribute(&quot;aria-invalid&quot;);
+            }
+        });
+
+        linha.appendChild(input);
+        linha.appendChild(botaoEnviar);
+
+        rodape.appendChild(erro);
+        rodape.appendChild(linha);
+    }
+
+    function responder(chave, valor) {
+
+        respostas[chave] = valor;
+
+        mensagemUsuario(valor);
+        limparRodape();
+
+        etapaAtual++;
+
+        temporizadorPergunta = setTimeout(proximaPergunta, 350);
+    }
+
+    /* --- Resumo final (DOM seguro: nenhum HTML &#233; montado a partir de dados) --- */
+
+    function mostrarResumo() {
+
+        const resumo = criarElemento(&quot;div&quot;, &quot;triagem-msg bot resumo&quot;);
+
+        resumo.appendChild(criarElemento(&quot;strong&quot;, &quot;&quot;, &quot;Perfeito! Aqui est&#225; o resumo:&quot;));
+
+        const lista = document.createElement(&quot;ul&quot;);
+
+        [
+            [&quot;Servi&#231;o&quot;, respostas.servico],
+            [&quot;Local&quot;, respostas.local],
+            [&quot;Urg&#234;ncia&quot;, respostas.urgencia],
+            [&quot;Nome&quot;, respostas.nome],
+            [&quot;Telefone&quot;, respostas.telefone]
+        ].forEach(([rotulo, valor]) =&gt; {
+
+            const item = document.createElement(&quot;li&quot;);
+
+            item.appendChild(criarElemento(&quot;strong&quot;, &quot;&quot;, `${rotulo}:`));
+            /* append(string) cria um n&#243; de TEXTO — nunca interpreta HTML */
+            item.append(` ${valor}`);
+
+            lista.appendChild(item);
+        });
+
+        resumo.appendChild(lista);
+
+        corpo.appendChild(resumo);
+        scrollParaFinal();
+
+        limparRodape();
+
+        const acoes = criarElemento(&quot;div&quot;, &quot;triagem-acoes-finais&quot;);
+
+        const botaoWhats = criarElemento(&quot;button&quot;, &quot;triagem-btn-whatsapp&quot;);
+        botaoWhats.type = &quot;button&quot;;
+        botaoWhats.appendChild(criarIcone(&quot;whatsapp&quot;));
+        botaoWhats.append(&quot; Enviar no WhatsApp&quot;);
+        botaoWhats.addEventListener(&quot;click&quot;, () =&gt; enviarWhatsapp(respostas));
+
+        acoes.appendChild(botaoWhats);
+
+        rodape.appendChild(acoes);
+
+        if (painelAberto()) focarPrimeiroControle();
+    }
+
+    /* --- Envio via WhatsApp (link wa.me com texto codificado) --- */
+
+    function enviarWhatsapp(dados) {
+
+        /* Abre a conversa com o texto pr&#233;-preenchido; quem confirma o envio &#233; o visitante */
+        window.open(montarUrlWhatsapp(dados), &quot;_blank&quot;, &quot;noopener,noreferrer&quot;);
+    }
+
+}
+
+
+/* ==========================================================
+   INICIALIZA&#199;&#195;O
+========================================================== */
+
+function init() {
+
+    initHero();
+
+    initMobileMenu();
+
+    initCards();
+
+    initTitles();
+
+    initReveal();
+
+    initLazyLoading();
+
+    initBackToTop();
+
+    initCounter();
+
+    initCarrossel();
+
+    initTriagem();
+
+    window.addEventListener(
+
+        &quot;scroll&quot;,
+
+        handleScroll
+
+    );
+
+    handleScroll();
+
+}
+
+
+/* ==========================================================
+   START
+========================================================== */
+
+if (document.readyState === &quot;loading&quot;) {
+
+    document.addEventListener(&quot;DOMContentLoaded&quot;, init);
+
+} else {
+
+    init();
+
+}
+</code></pre></details>
+<details><summary>JS/triagem-validacao.mjs</summary><pre><code>/* ==========================================================
+   VALIDA&#199;&#195;O DA TRIAGEM
+
+   Usado por JS/lucio_gesso.js para conferir cada resposta antes de
+   montar o resumo e a mensagem do WhatsApp.
+
+   IMPORTANTE: roda no navegador, que o visitante controla. Serve para
+   garantir uma mensagem &#237;ntegra (tamanho, caracteres, telefone brasileiro,
+   sem links) e dar retorno r&#225;pido. N&#195;O &#233; a defesa contra XSS: essa vem da
+   renderiza&#231;&#227;o segura (textContent), em JS/lucio_gesso.js.
+
+   N&#227;o use APIs de navegador aqui: s&#243; JavaScript puro (facilita os testes).
+========================================================== */
+
+export const SERVICOS = Object.freeze([
+    &quot;Forro de Gesso&quot;,
+    &quot;Rebaixamento de Teto&quot;,
+    &quot;Drywall&quot;,
+    &quot;Sancas&quot;,
+    &quot;Molduras&quot;,
+    &quot;Outro&quot;
+]);
+
+export const URGENCIAS = Object.freeze([
+    &quot;&#201; urgente&quot;,
+    &quot;Nas pr&#243;ximas semanas&quot;,
+    &quot;S&#243; pesquisando pre&#231;os&quot;
+]);
+
+export const LIMITES = Object.freeze({
+    nome: { min: 2, max: 80 },
+    local: { min: 2, max: 100 },
+    telefone: { max: 20 },
+    /* Teto para qualquer entrada bruta, antes de qualquer processamento */
+    bruto: 500
+});
+
+/* Letras (com acentos), marcas combinantes, d&#237;gitos, espa&#231;o e pontua&#231;&#227;o simples.
+   N&#227;o aceita: &lt; &gt; { } [ ] \ &quot; ` $ % ^ * = ; | ~ @ — mas aceita nomes como
+   &quot;D&#39;&#193;vila&quot;, &quot;Ana-Maria&quot;, &quot;Jo&#227;o da Silva Jr.&quot;, &quot;Condom&#237;nio Sol (bloco 2)&quot;. */
+const CARACTERES_NOME = /^[\p{L}\p{M}\p{N} .,&#39;’\-()&amp;]+$/u;
+const CARACTERES_LOCAL = /^[\p{L}\p{M}\p{N} .,&#39;’\-–/()&#186;&#176;&#170;#&amp;+:]+$/u;
+
+/* Ind&#237;cios de link/propaganda em campos que deveriam ser s&#243; nome e lugar */
+const PARECE_LINK =
+    /https?:|www\.|[a-z0-9-]+\.(com|net|org|br|io|me|info|xyz|top|ru|cn|site|online|shop|app)\b/iu;
+
+/**
+ * Normaliza texto digitado: Unicode NFC, remove caracteres invis&#237;veis de
+ * formata&#231;&#227;o (ex.: zero-width e marcadores de invers&#227;o de texto), troca
+ * quebras/tabs por espa&#231;o e colapsa espa&#231;os repetidos.
+ */
+export function normalizarTexto(valor) {
+    return String(valor)
+        .normalize(&quot;NFC&quot;)
+        .replace(/[\p{Cf}]/gu, &quot;&quot;)
+        .replace(/[\p{Cc}\p{Zs}\p{Zl}\p{Zp}]/gu, &quot; &quot;)
+        .replace(/ {2,}/g, &quot; &quot;)
+        .trim();
+}
+
+function contarCaracteres(texto) {
+    return Array.from(texto).length;
+}
+
+function contarLetras(texto) {
+    return (texto.match(/\p{L}/gu) || []).length;
+}
+
+function erro(campo, mensagem) {
+    return { ok: false, campo, mensagem };
+}
+
+function validarTextoLivre(chave, rotulo, valor, caracteres) {
+
+    if (typeof valor !== &quot;string&quot;) return erro(chave, `${rotulo} inv&#225;lido.`);
+    if (valor.length &gt; LIMITES.bruto) return erro(chave, `${rotulo} muito longo.`);
+
+    const texto = normalizarTexto(valor);
+    const { min, max } = LIMITES[chave];
+    const tamanho = contarCaracteres(texto);
+
+    if (tamanho &lt; min) return erro(chave, `Informe ${rotulo.toLowerCase()} (m&#237;nimo ${min} caracteres).`);
+    if (tamanho &gt; max) return erro(chave, `${rotulo} muito longo (m&#225;ximo ${max} caracteres).`);
+    if (contarLetras(texto) &lt; 2) return erro(chave, `Informe ${rotulo.toLowerCase()} com letras.`);
+    if (PARECE_LINK.test(texto)) return erro(chave, &quot;N&#227;o use links ou endere&#231;os de site neste campo.&quot;);
+    if (!caracteres.test(texto)) return erro(chave, &quot;Use apenas letras, n&#250;meros e pontua&#231;&#227;o simples.&quot;);
+
+    return { ok: true, valor: texto };
+}
+
+export function validarNome(valor) {
+    return validarTextoLivre(&quot;nome&quot;, &quot;Nome&quot;, valor, CARACTERES_NOME);
+}
+
+export function validarLocal(valor) {
+    return validarTextoLivre(&quot;local&quot;, &quot;Local&quot;, valor, CARACTERES_LOCAL);
+}
+
+/**
+ * Telefone brasileiro: DDD + celular (9 d&#237;gitos, come&#231;ando em 9) ou
+ * fixo (8 d&#237;gitos, come&#231;ando de 2 a 5). Aceita +55 e formata&#231;&#227;o livre.
+ * Devolve sempre no formato &quot;(41) 98765-4321&quot; ou &quot;(41) 3333-4444&quot;.
+ */
+export function validarTelefone(valor) {
+
+    if (typeof valor !== &quot;string&quot;) return erro(&quot;telefone&quot;, &quot;Telefone inv&#225;lido.&quot;);
+    if (valor.length &gt; LIMITES.bruto) return erro(&quot;telefone&quot;, &quot;Telefone inv&#225;lido.&quot;);
+
+    const texto = normalizarTexto(valor);
+
+    if (!texto || texto.length &gt; LIMITES.telefone.max || !/^[\d ()+\-.]+$/.test(texto)) {
+        return erro(&quot;telefone&quot;, &quot;Informe um telefone com DDD. Ex: (41) 98765-4321&quot;);
+    }
+
+    let digitos = texto.replace(/\D/g, &quot;&quot;);
+
+    if ((digitos.length === 12 || digitos.length === 13) &amp;&amp; digitos.startsWith(&quot;55&quot;)) {
+        digitos = digitos.slice(2);
+    }
+
+    const ddd = digitos.slice(0, 2);
+    const numero = digitos.slice(2);
+
+    const dddValido = /^[1-9][1-9]$/.test(ddd);
+    const celular = digitos.length === 11 &amp;&amp; numero[0] === &quot;9&quot;;
+    const fixo = digitos.length === 10 &amp;&amp; /^[2-5]/.test(numero);
+    const repetido = /^(\d)\1+$/.test(numero);
+
+    if (!dddValido || !(celular || fixo) || repetido) {
+        return erro(&quot;telefone&quot;, &quot;Informe um telefone com DDD. Ex: (41) 98765-4321&quot;);
+    }
+
+    const formatado = celular
+        ? `(${ddd}) ${numero.slice(0, 5)}-${numero.slice(5)}`
+        : `(${ddd}) ${numero.slice(0, 4)}-${numero.slice(4)}`;
+
+    return { ok: true, valor: formatado };
+}
+
+function validarOpcao(chave, rotulo, valor, permitidos) {
+
+    if (typeof valor !== &quot;string&quot;) return erro(chave, `${rotulo} inv&#225;lido.`);
+
+    const texto = normalizarTexto(valor);
+
+    if (!permitidos.includes(texto)) return erro(chave, `${rotulo} inv&#225;lido.`);
+
+    return { ok: true, valor: texto };
+}
+
+export function validarServico(valor) {
+    return validarOpcao(&quot;servico&quot;, &quot;Servi&#231;o&quot;, valor, SERVICOS);
+}
+
+export function validarUrgencia(valor) {
+    return validarOpcao(&quot;urgencia&quot;, &quot;Urg&#234;ncia&quot;, valor, URGENCIAS);
+}
+
+const VALIDADORES = {
+    servico: validarServico,
+    local: validarLocal,
+    urgencia: validarUrgencia,
+    nome: validarNome,
+    telefone: validarTelefone
+};
+
+export const CAMPOS = Object.freeze(Object.keys(VALIDADORES));
+
+/**
+ * Valida o conjunto completo. Rejeita campos desconhecidos e tipos
+ * inesperados. Devolve { ok: true, dados } com valores normalizados,
+ * ou { ok: false, campo, mensagem } no primeiro problema encontrado.
+ */
+export function validarTriagem(entrada) {
+
+    if (entrada === null || typeof entrada !== &quot;object&quot; || Array.isArray(entrada)) {
+        return erro(&quot;corpo&quot;, &quot;Dados inv&#225;lidos.&quot;);
+    }
+
+    const dados = {};
+
+    for (const campo of CAMPOS) {
+
+        const resultado = VALIDADORES[campo](
+            Object.prototype.hasOwnProperty.call(entrada, campo) ? entrada[campo] : undefined
+        );
+
+        if (!resultado.ok) return resultado;
+
+        dados[campo] = resultado.valor;
+    }
+
+    return { ok: true, dados };
+}
+</code></pre></details>
+<details><summary>JS/triagem-whatsapp.mjs</summary><pre><code>/* ==========================================================
+   MENSAGEM E LINK DO WHATSAPP
+
+   O site N&#195;O envia nada: apenas abre https://wa.me/&lt;n&#250;mero&gt;?text=&lt;mensagem&gt;.
+   O visitante v&#234; a mensagem j&#225; preenchida no WhatsApp e decide se envia.
+   Esta constru&#231;&#227;o &#233; isolada para poder ser testada.
+========================================================== */
+
+/* WhatsApp do atendimento (somente d&#237;gitos, com DDI e DDD) */
+export const WHATSAPP_NUMERO = &quot;5541984501527&quot;;
+
+export function montarMensagem(dados) {
+    return (
+        `Ol&#225;! Vim pelo site e fiz uma pr&#233;-triagem:\n\n` +
+        `*Servi&#231;o:* ${dados.servico}\n` +
+        `*Local:* ${dados.local}\n` +
+        `*Urg&#234;ncia:* ${dados.urgencia}\n` +
+        `*Nome:* ${dados.nome}\n` +
+        `*Telefone:* ${dados.telefone}`
+    );
+}
+
+/**
+ * O destino &#233; sempre https://wa.me/ + n&#250;mero fixo; s&#243; o par&#226;metro &quot;text&quot; varia,
+ * e ele &#233; codificado com encodeURIComponent (n&#227;o consegue alterar host, caminho
+ * nem criar outros par&#226;metros).
+ */
+export function montarUrlWhatsapp(dados, numero = WHATSAPP_NUMERO) {
+
+    if (!/^\d{10,15}$/.test(numero)) {
+        throw new Error(&quot;N&#250;mero de WhatsApp inv&#225;lido.&quot;);
+    }
+
+    return `https://wa.me/${numero}?text=${encodeURIComponent(montarMensagem(dados))}`;
+}
+</code></pre></details>
+  </main>
+</body>
+</html>

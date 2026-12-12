@@ -1,0 +1,1970 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barbearia Vintage | Código</title>
+  <style>
+    :root { color-scheme: dark; background: #090D0F; color: #F5F5F5; font-family: system-ui, sans-serif; }
+    body { max-width: 65rem; margin: 2rem auto; padding: 0 1rem; }
+    a { color: #00E676; }
+    details { background: #111719; border: 1px solid #234238; border-radius: .5rem; margin: .75rem 0; padding: .75rem; }
+    summary { cursor: pointer; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Código da demonstração Barbearia Vintage</h1>
+    <p><a href="./">Abrir demonstração</a> · <a href="../../index.html#projetos">Voltar ao portfólio</a></p>
+    <details><summary>app/page.tsx</summary><pre><code>import { BarberApp } from &quot;@/components/barber-app&quot;;
+import { BRAND } from &quot;@/lib/config&quot;;
+import { pageMetadata } from &quot;@/lib/site&quot;;
+
+export const metadata = pageMetadata(
+  &quot;/&quot;,
+  { absolute: `${BRAND.name} | Cortes e agendamento` },
+  &quot;Consulte os servi&#231;os e escolha um hor&#225;rio para seu pr&#243;ximo corte.&quot;
+);
+
+export default function HomePage() {
+  return &lt;BarberApp /&gt;;
+}
+</code></pre></details>
+<details><summary>app/agendar/page.tsx</summary><pre><code>import { Suspense } from &quot;react&quot;;
+import { BookingDemo } from &quot;./booking-demo&quot;;
+
+export default function Page() {
+  return &lt;Suspense&gt;&lt;BookingDemo /&gt;&lt;/Suspense&gt;;
+}
+</code></pre></details>
+<details><summary>app/agendar/booking-demo.tsx</summary><pre><code>&quot;use client&quot;;
+
+import { useSearchParams } from &quot;next/navigation&quot;;
+import { BarberApp } from &quot;@/components/barber-app&quot;;
+import { SERVICES } from &quot;@/lib/config&quot;;
+
+export function BookingDemo() {
+  const service = useSearchParams().get(&quot;servico&quot;);
+  const selected = SERVICES.some(({ id }) =&gt; id === service) ? service ?? undefined : undefined;
+  return &lt;BarberApp key={selected} initialServiceId={selected} /&gt;;
+}
+</code></pre></details>
+<details><summary>app/globals.css</summary><pre><code>
+@import url(&quot;https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Rye&amp;display=swap&quot;);
+
+/* =========================
+   CORES DA BARBEARIA
+========================= */
+
+:root {
+  --navy: #0b1933;
+  --dark: #071323;
+  --panel: #12233e;
+  --red: #c81d25;
+  --cream: #f5f1e8;
+  --beige: #dcc9aa;
+  --muted: #aebbc9;
+  --line: rgba(245, 241, 232, 0.14);
+}
+
+/* =========================
+   CONFIGURA&#199;&#213;ES GERAIS
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #050b15;
+  color: var(--cream);
+  font-family: &quot;DM Sans&quot;, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.nav-tab:focus-visible {
+  outline: 2px solid #ff7b7b;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+/* =========================
+   ESTRUTURA PRINCIPAL
+========================= */
+
+.site-shell {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+.main-content {
+  max-width: 530px;
+  margin: 0 auto;
+  background: var(--navy);
+  box-shadow: 0 0 70px rgba(0, 0, 0, 0.45);
+  min-height: 100vh;
+  padding-bottom: calc(
+    92px + env(safe-area-inset-bottom, 0px)
+  );
+}
+
+/* =========================
+   HOME - HERO
+========================= */
+
+.hero {
+  background:
+    radial-gradient(
+      ellipse at 75% 25%,
+      rgba(53, 66, 83, 0.34),
+      transparent 42%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(5, 12, 22, 0.7),
+      rgba(11, 25, 51, 0.93)
+    ),
+    var(--navy);
+
+  min-height: calc(100svh - 82px);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero::before {
+  content: &quot;&quot;;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 90px,
+    rgba(255, 255, 255, 0.012) 91px
+  );
+  pointer-events: none;
+}
+
+.hero::after {
+  content: &quot;&quot;;
+  position: absolute;
+  right: -48px;
+  top: 18%;
+  width: 87px;
+  height: 310px;
+
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 28px,
+    #f5f1e8 28px 47px,
+    #bb1725 47px 70px,
+    #223c6b 70px 89px
+  );
+
+  opacity: 0.14;
+  transform: rotate(13deg);
+  filter: blur(0.5px);
+  border-radius: 22px;
+  pointer-events: none;
+}
+
+.hero-light {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: #c08a5b;
+  filter: blur(115px);
+  opacity: 0.12;
+  left: -110px;
+  bottom: 5%;
+  pointer-events: none;
+}
+
+.hero-inner {
+  width: 100%;
+  z-index: 1;
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  padding: 25px 25px 46px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.brand-emblem {
+  position: relative;
+  width: min(100%, 390px);
+  margin: 5px auto 18px;
+  container-type: inline-size;
+  filter: drop-shadow(0 9px 9px #0008);
+}
+
+.emblem-sign {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.emblem-name {
+  fill: #fff4dd;
+  stroke: #7f1b21;
+  stroke-width: 2;
+  paint-order: stroke fill;
+  filter: drop-shadow(2px 4px 0 #87141b);
+  font: 62px &quot;Rye&quot;, Georgia, serif;
+}
+
+.emblem-ribbon-label {
+  fill: var(--cream);
+  font: 800 16px &quot;DM Sans&quot;, sans-serif;
+  letter-spacing: 3px;
+}
+
+.emblem-pole {
+  --stripe-height: 9cqw;
+  position: absolute;
+  top: 39%;
+  width: 8%;
+  height: 36%;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #dac5a8;
+  border-block: 1.4cqw solid #d4bd9d;
+  border-radius: 40% / 13%;
+  box-shadow: 0 2px 4px #000c, inset 0 0 2px #fff7;
+}
+
+.emblem-pole::before,
+.emblem-pole::after {
+  content: &quot;&quot;;
+  position: absolute;
+  inset: 0;
+}
+
+.emblem-pole::before {
+  top: calc(-1 * var(--stripe-height) - 4cqw);
+  bottom: -4cqw;
+  background: repeating-linear-gradient(
+    to bottom,
+    #bb1725 0 2.25cqw,
+    #f5f1e8 2.25cqw 4.5cqw,
+    #224e89 4.5cqw 6.75cqw,
+    #f5f1e8 6.75cqw var(--stripe-height)
+  );
+  transform: skewY(-34deg);
+}
+
+.emblem-pole::after {
+  background: linear-gradient(90deg, #050b15b3, transparent 25%, #ffffff55 43%, transparent 58%, #050b15c9);
+}
+
+.emblem-pole--center {
+  inset: 3% auto auto 44.5%;
+  width: 11%;
+  height: 35%;
+  border-block-width: 2cqw;
+}
+
+.emblem-pole--left {
+  left: 5%;
+}
+
+.emblem-pole--right {
+  right: 5%;
+}
+
+.emblem-scissors {
+  position: absolute;
+  top: 77%;
+  left: 45.4%;
+  width: 9.2%;
+  height: 14%;
+  color: var(--cream);
+  transform: rotate(-90deg);
+}
+
+@keyframes emblem-pole-turn {
+  to { transform: translateY(var(--stripe-height)) skewY(-34deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .emblem-pole::before {
+    animation: emblem-pole-turn 1.7s linear infinite;
+  }
+}
+
+.history {
+  background: #dcc9aa;
+  color: #172339;
+}
+
+.history .section-top em {
+  color: #ac242c;
+}
+
+.history &gt; p {
+  margin-bottom: 0;
+  line-height: 1.75;
+}
+
+/* =========================
+   TEXTOS DA HOME
+========================= */
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  font-weight: 800;
+  color: #f07e79;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(31px, 8.3vw, 43px);
+  line-height: 1.22;
+  letter-spacing: -0.9px;
+  font-family: Georgia, serif;
+  font-weight: 800;
+  margin: 0 0 18px;
+}
+
+.hero h1 span {
+  color: #f4debe;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #e0a5a5;
+  margin-bottom: 14px;
+}
+
+.ornament span {
+  width: 62px;
+  height: 1px;
+  background: var(--red);
+}
+
+.hero-copy {
+  max-width: 345px;
+  color: #d5dce8;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 26px;
+}
+
+/* =========================
+   BOT&#213;ES PRINCIPAIS
+========================= */
+
+.primary-btn {
+  background: linear-gradient(
+    180deg,
+    #d92b32,
+    #a9111c
+  );
+
+  border: 1px solid rgba(255, 155, 150, 0.25);
+  border-radius: 13px;
+  color: #fff;
+
+  min-height: 55px;
+  padding: 13px 17px;
+
+  font-size: 12px;
+  letter-spacing: 0.7px;
+  font-weight: 800;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+
+}
+
+.tiny-info {
+  margin: 16px 0 0;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: #b7c0ce;
+  font-size: 11px;
+}
+
+.tiny-info svg {
+  color: #d6a49b;
+}
+
+/* =========================
+   SE&#199;&#213;ES GERAIS
+========================= */
+
+.section {
+  padding: 53px 26px;
+}
+
+.section-top h1,
+.section-top h2,
+.closing h2 {
+  font-family: Georgia, serif;
+  letter-spacing: -0.7px;
+  font-size: 34px;
+  line-height: 1.14;
+  margin: 0 0 17px;
+}
+
+.section-top em {
+  color: #df6869;
+  font-style: normal;
+}
+
+.section-top p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.service-number {
+  font-family: Georgia, serif;
+  color: #da6b6e;
+  font-size: 13px;
+}
+
+/* =========================
+   CHAMADA FINAL DA HOME
+========================= */
+
+.closing {
+  text-align: center;
+  background: linear-gradient(
+    145deg,
+    #2d1526,
+    #0b1933
+  );
+}
+
+.closing &gt; svg {
+  color: #d76267;
+  margin-bottom: 18px;
+}
+
+.closing p {
+  font-size: 14px;
+  color: #bfc4cf;
+  line-height: 1.65;
+}
+
+.closing .primary-btn {
+  margin: 25px auto 0;
+}
+
+/* =========================
+   P&#193;GINAS INTERNAS
+========================= */
+
+.booking-section,
+.services-page,
+.profile-page {
+  padding-top: 55px;
+  min-height: 70vh;
+}
+
+/* =========================
+   FORMUL&#193;RIO DE AGENDAMENTO
+========================= */
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 33px;
+}
+
+.field-label {
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #d7ada8;
+  margin-top: 8px;
+}
+
+.booking-form input,
+.booking-form select {
+  background: #152846;
+  border: 1px solid #3a4960;
+  border-radius: 11px;
+  color: white;
+
+  width: 100%;
+  height: 53px;
+  padding: 0 13px;
+
+  font-size: 14px;
+  min-width: 0;
+  color-scheme: dark;
+}
+
+@media (pointer: coarse) {
+  .booking-form input[type=&quot;date&quot;] {
+    max-width: 100%;
+    appearance: none;
+  }
+
+  .booking-form input[type=&quot;date&quot;]::-webkit-date-and-time-value {
+    text-align: left;
+  }
+}
+
+.booking-form select option {
+  background: #152846;
+}
+
+.booking-form input::placeholder {
+  color: #8d9bae;
+}
+
+/* =========================
+   HOR&#193;RIOS
+========================= */
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.time-slot {
+  min-height: 41px;
+  border: 1px solid #40506c;
+  border-radius: 10px;
+  color: #eff0f4;
+  background: #152846;
+  font-size: 13px;
+}
+
+.time-slot.selected {
+  background: var(--red);
+  border-color: #ef797f;
+  font-weight: 800;
+}
+
+.slot-note {
+  grid-column: 1 / -1;
+  color: #b7c4d5;
+  font-size: 13px;
+}
+
+/* =========================
+   RESUMO DO AGENDAMENTO
+========================= */
+
+.booking-summary {
+  border: 1px solid #40506c;
+  border-radius: 12px;
+  background: #172a47;
+  padding: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-top: 12px;
+}
+
+.booking-summary div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.booking-summary span {
+  font-size: 10px;
+  color: #bac5d3;
+}
+
+.booking-summary strong {
+  font-size: 13px;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.small-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  font-size: 12px;
+  color: #abb9c9;
+  line-height: 1.6;
+  margin: 6px 0 0;
+}
+
+.small-disclaimer svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.form-error {
+  color: #ffc0bd;
+  font-size: 13px;
+  margin: 0;
+}
+
+.form-success {
+  color: #b4e8ce;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* =========================
+   CARDS DE SERVI&#199;OS
+========================= */
+
+.service-card {
+  padding: 24px;
+  background: #142640;
+  border: 1px solid #34435b;
+  border-radius: 16px;
+  margin: 18px 0;
+}
+
+.service-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #df7980;
+}
+
+.service-card h2 {
+  font-size: 22px;
+  font-family: Georgia, serif;
+  margin: 12px 0;
+}
+
+.service-card p {
+  font-size: 13px;
+  color: #b8c3d2;
+  line-height: 1.65;
+}
+
+.service-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 27px;
+}
+
+.service-card-footer strong {
+  display: block;
+  font-size: 20px;
+}
+
+.service-card-footer small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  font-size: 11px;
+  color: #a5b4c5;
+  margin-top: 8px;
+}
+
+.service-card-footer button {
+  border: 0;
+  border-radius: 50%;
+
+  width: 44px;
+  height: 44px;
+
+  background: var(--red);
+  color: white;
+
+  display: grid;
+  place-items: center;
+}
+
+/* =========================
+   P&#193;GINA PERFIL
+========================= */
+
+.profile-card {
+  text-align: center;
+  padding: 32px 19px;
+
+  background: #142640;
+  border: 1px solid #34435b;
+  border-radius: 17px;
+
+  margin-top: 30px;
+}
+
+.profile-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+
+  border: 1px solid #9a6473;
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+  color: #f1d6cd;
+}
+
+.profile-card h2 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+}
+
+.profile-card p {
+  font-size: 13px;
+  color: #b9c4d3;
+  line-height: 1.8;
+}
+
+.profile-card .primary-btn {
+  margin: 27px auto 0;
+}
+
+/* =========================
+   RODAP&#201;
+========================= */
+
+.footer {
+  text-align: center;
+  padding: 34px 23px 48px;
+
+  background: #081426;
+  border-top: 1px solid #26344a;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer strong {
+  font-family: &quot;Rye&quot;, Georgia, serif;
+  font-size: 20px;
+}
+
+.footer p {
+  color: #aebdcb;
+  font-size: 12px;
+  margin: 14px 0 0;
+}
+
+.footer-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.social-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 20px 0;
+  color: #b8c5d0;
+  font-size: 12px;
+}
+
+.footer small {
+  color: #68788d;
+  font-size: 10px;
+}
+
+/* =========================
+   MENU INFERIOR CORRIGIDO
+========================= */
+
+.bottom-nav {
+  position: fixed;
+  z-index: 1000;
+
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(100%, 530px);
+  height: calc(74px + env(safe-area-inset-bottom, 0px));
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  padding:
+    6px
+    11px
+    calc(6px + env(safe-area-inset-bottom, 0px));
+
+  background: rgba(6, 17, 33, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border-top: 1px solid #394458;
+
+  box-shadow:
+    0 -12px 27px rgba(0, 0, 0, 0.16);
+
+  pointer-events: auto;
+}
+
+/* LINKS DO MENU */
+
+.nav-tab {
+  position: relative;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: 5px;
+  padding: 8px 4px;
+
+  color: #dbe0e9;
+  background: transparent;
+
+  border: 0;
+  border-radius: 13px;
+
+  font-size: 11px;
+  font-weight: 500;
+  text-decoration: none;
+
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+}
+
+/* ABA ATIVA */
+
+.nav-tab.active {
+  color: #fa7679;
+
+  background: linear-gradient(
+    135deg,
+    rgba(157, 21, 32, 0.37),
+    rgba(75, 18, 30, 0.2)
+  );
+
+  font-weight: 800;
+}
+
+
+.nav-tab:focus-visible {
+  outline: 2px solid #fa7679;
+  outline-offset: -2px;
+}
+
+/* &#205;CONES N&#195;O BLOQUEIAM O TOQUE */
+
+.nav-tab svg,
+.nav-tab span {
+  pointer-events: none;
+}
+
+@media (max-width: 360px) {
+  .hero-inner {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .section {
+    padding-left: 17px;
+    padding-right: 17px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .slot-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* REDUZ ANIMA&#199;&#213;ES SE O USU&#193;RIO PREFERIR */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.slot-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 8px 0 0;
+  min-width: 0;
+}
+
+.slot-fieldset legend {
+  padding: 0;
+  margin: 0 0 13px;
+}
+
+.booking-status:empty {
+  position: absolute;
+}
+
+.booking-status a {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  text-decoration: underline;
+}
+
+@media (pointer: coarse) {
+  .booking-form input,
+  .booking-form select {
+    font-size: 16px;
+  }
+}
+
+/* Movimento de entrada e feedback dos controles */
+@keyframes barber-enter {
+  from {
+    opacity: 0.36;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes barber-nav-enter {
+  from {
+    transform: translateY(3px) scale(0.9);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-shell {
+    --motion-fast: 160ms;
+    --motion-enter: 510ms;
+    --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-inner &gt; :is(h1, .ornament, .hero-copy, .primary-btn),
+  .main-content &gt; .section &gt; .section-top,
+  .services-page .service-card,
+  .profile-card,
+  .booking-form :is(.form-error, .form-success) {
+    animation: barber-enter var(--motion-enter) var(--motion-ease) both;
+  }
+
+  .hero-inner &gt; :is(h1, .ornament),
+  .profile-card,
+  .services-page .service-card:nth-of-type(1) {
+    animation-delay: 90ms;
+  }
+
+  .hero-inner &gt; .hero-copy,
+  .services-page .service-card:nth-of-type(2) {
+    animation-delay: 170ms;
+  }
+
+  .hero-inner &gt; .primary-btn,
+  .services-page .service-card:nth-of-type(3) {
+    animation-delay: 250ms;
+  }
+
+  .booking-form :is(.form-error, .form-success) {
+    animation-duration: var(--motion-fast);
+  }
+
+  .nav-tab.active svg {
+    animation: barber-nav-enter 240ms var(--motion-ease) both;
+  }
+
+  .primary-btn,
+  .service-card-footer button,
+  .time-slot,
+  .nav-tab {
+    transition: transform var(--motion-fast) var(--motion-ease),
+      background-color var(--motion-fast) ease,
+      border-color var(--motion-fast) ease,
+      color var(--motion-fast) ease,
+      filter var(--motion-fast) ease;
+  }
+
+  .primary-btn &gt; svg:last-child,
+  .service-card-footer button svg {
+    transition: transform var(--motion-fast) var(--motion-ease);
+  }
+
+  .primary-btn:active,
+  .service-card-footer button:active,
+  .time-slot:active,
+  .nav-tab:active {
+    transform: scale(0.96);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .primary-btn:hover,
+  .service-card-footer button:hover {
+    filter: brightness(1.08);
+  }
+
+  .primary-btn:hover:not(:active),
+  .service-card-footer button:hover:not(:active) {
+    transform: translateY(-2px);
+  }
+
+  .primary-btn:hover &gt; svg:last-child,
+  .service-card-footer button:hover svg {
+    transform: translateX(3px);
+  }
+
+  .time-slot:hover:not(.selected) {
+    border-color: var(--muted);
+  }
+}
+
+@keyframes barber-emblem-enter {
+  from { transform: translateY(18px) scale(0.84); }
+  68% { transform: translateY(-3px) scale(1.025); }
+  to { transform: translateY(0) scale(1); }
+}
+
+@keyframes barber-section-reveal {
+  from { opacity: 0.48; transform: translateY(28px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-emblem {
+    animation: barber-emblem-enter 720ms var(--motion-ease) both;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .closing &gt; .primary-btn {
+      animation: barber-section-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+/* Ornamentos dos cabe&#231;alhos de agendamento e servi&#231;os. */
+.section-eyebrow {
+  display: inline-block;
+  position: relative;
+}
+
+.section-ornament {
+  position: absolute;
+  inset-inline-start: calc(100% + 10px);
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 30px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.section-pole {
+  position: relative;
+  display: block;
+  width: 14px;
+  height: 28px;
+  overflow: hidden;
+  border: 1px solid var(--beige);
+  border-block: 3px solid var(--beige);
+  border-radius: 5px;
+  background: var(--navy);
+  isolation: isolate;
+}
+
+.section-pole::before,
+.section-pole::after {
+  content: &quot;&quot;;
+  position: absolute;
+  inset: 0;
+}
+
+.section-pole::before {
+  top: -24px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--red) 0 4px,
+    var(--cream) 4px 8px,
+    #223c6b 8px 12px,
+    var(--cream) 12px 16.97px
+  );
+}
+
+.section-pole::after {
+  background: linear-gradient(90deg, #07132390, #ffffff35 45%, #07132390);
+}
+
+.section-ornament--scissors {
+  color: var(--beige);
+}
+
+.section-ornament--scissors::after {
+  content: &quot;&quot;;
+  position: absolute;
+  top: 5px;
+  right: 1px;
+  width: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--red);
+  opacity: 0;
+  transform: rotate(-28deg);
+}
+
+@keyframes barber-mini-pole-turn {
+  to { transform: translateY(24px); }
+}
+
+@keyframes barber-scissors-snip {
+  0%, 100% { transform: rotate(0); }
+  24% { transform: rotate(-15deg); }
+  46% { transform: rotate(12deg) scale(1.12); }
+  65% { transform: rotate(-5deg); }
+}
+
+@keyframes barber-snip-mark {
+  0%, 32%, 82%, 100% { opacity: 0; transform: translateX(0) rotate(-28deg); }
+  49% { opacity: 1; transform: translateX(4px) rotate(-28deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-pole::before {
+    animation: barber-mini-pole-turn 1.35s linear 3;
+  }
+
+  .section-ornament--scissors svg {
+    animation: barber-scissors-snip 850ms var(--motion-ease) 180ms 2;
+  }
+
+  .section-ornament--scissors::after {
+    animation: barber-snip-mark 850ms var(--motion-ease) 180ms 2;
+  }
+}
+
+/* Localiza&#231;&#227;o na home */
+.location-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.location-address svg {
+  flex: none;
+  color: var(--beige);
+}
+
+.location-map {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 65vw, 300px);
+  margin-top: 20px;
+  border: 1px solid #3a4960;
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.location-directions {
+  margin-top: 16px;
+  text-decoration: none;
+}
+
+.location-directions:focus-visible {
+  outline: 2px solid #ff7b7b;
+  outline-offset: 3px;
+}
+
+.booking-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+</code></pre></details>
+<details><summary>components/barber-app.tsx</summary><pre><code>
+&quot;use client&quot;;
+
+import Link from &quot;next/link&quot;;
+import { BarberEmblem } from &quot;./barber-emblem&quot;;
+import { useState, useSyncExternalStore } from &quot;react&quot;;
+import { usePathname, useRouter } from &quot;next/navigation&quot;;
+
+import {
+  ArrowRight,
+  CalendarDays,
+  CheckCircle2,
+  Clock3,
+  House,
+  MapPin,
+  MessageCircle,
+  Scissors,
+  ShieldCheck,
+  UserRound,
+  Instagram,
+} from &quot;lucide-react&quot;;
+
+import {
+  BRAND,
+  IS_DEMO,
+  SERVICES,
+  formatServicePrice,
+  formatDateBR,
+  getWhatsAppLink,
+} from &quot;@/lib/config&quot;;
+import { getAvailableBookingSlots, getBookingWindow, isBookableSlot } from &quot;@/lib/booking&quot;;
+
+type Tab = &quot;inicio&quot; | &quot;agendar&quot; | &quot;servicos&quot; | &quot;perfil&quot;;
+
+const PATHS: Record&lt;Tab, string&gt; = {
+  inicio: &quot;/&quot;,
+  agendar: &quot;/agendar&quot;,
+  servicos: &quot;/servicos&quot;,
+  perfil: &quot;/perfil&quot;,
+};
+
+const tabs = [
+  { id: &quot;inicio&quot;, label: &quot;In&#237;cio&quot;, Icon: House },
+  { id: &quot;agendar&quot;, label: &quot;Agendar&quot;, Icon: CalendarDays },
+  { id: &quot;servicos&quot;, label: &quot;Servi&#231;os&quot;, Icon: Scissors },
+  { id: &quot;perfil&quot;, label: &quot;Perfil&quot;, Icon: UserRound },
+] as const;
+
+const minuteInMs = 60_000;
+
+function subscribeToClock(onChange: () =&gt; void) {
+  const interval = window.setInterval(onChange, 1000);
+  return () =&gt; window.clearInterval(interval);
+}
+
+function getClockMinute() {
+  return Math.floor(Date.now() / minuteInMs) * minuteInMs;
+}
+
+function getServerClock() {
+  return null;
+}
+
+export function BarberApp({ initialServiceId }: { initialServiceId?: string } = {}) {
+  const router = useRouter();
+  const pathname = usePathname().replace(/\/$/, &quot;&quot;) || &quot;/&quot;;
+
+  const tab: Tab =
+    pathname === &quot;/agendar&quot;
+      ? &quot;agendar&quot;
+      : pathname === &quot;/servicos&quot;
+        ? &quot;servicos&quot;
+        : pathname === &quot;/perfil&quot;
+          ? &quot;perfil&quot;
+          : &quot;inicio&quot;;
+
+  const [serviceId, setServiceId] = useState(initialServiceId ?? SERVICES[0].id);
+  const [selectedDate, setSelectedDate] = useState&lt;string | null&gt;(null);
+  const [time, setTime] = useState(&quot;&quot;);
+  const [name, setName] = useState(&quot;&quot;);
+  const [demoMessage, setDemoMessage] = useState(&quot;&quot;);
+  const [fallbackLink, setFallbackLink] = useState&lt;string | null&gt;(null);
+  const [validation, setValidation] = useState(&quot;&quot;);
+  const clock = useSyncExternalStore(subscribeToClock, getClockMinute, getServerClock);
+  const now = clock === null ? null : new Date(clock);
+  const bookingWindow = now &amp;&amp; getBookingWindow(now);
+  const date = selectedDate ?? bookingWindow?.today ?? &quot;&quot;;
+  const availableSlots = tab === &quot;agendar&quot; &amp;&amp; now ? getAvailableBookingSlots(date, now) : [];
+  const service = SERVICES.find((item) =&gt; item.id === serviceId) ?? SERVICES[0];
+
+  function updateBookingDate(event: React.FormEvent&lt;HTMLInputElement&gt;) {
+    const nextDate = event.currentTarget.value;
+    if (nextDate === date) return;
+    setSelectedDate(nextDate);
+    setTime(&quot;&quot;);
+    clearFeedback();
+  }
+
+  function clearFeedback() {
+    setDemoMessage(&quot;&quot;);
+    setValidation(&quot;&quot;);
+    setFallbackLink(null);
+  }
+
+  // NAVEGA&#199;&#195;O ENTRE P&#193;GINAS
+  function navigate(to: Tab, selectedService?: string) {
+    const path =
+      PATHS[to] +
+      (selectedService &amp;&amp; to === &quot;agendar&quot;
+        ? `?servico=${encodeURIComponent(selectedService)}`
+        : &quot;&quot;);
+
+    router.push(path);
+  }
+
+  // ENVIO DO AGENDAMENTO PELO WHATSAPP
+  function submitBooking(e: React.FormEvent&lt;HTMLFormElement&gt;) {
+    e.preventDefault();
+
+    clearFeedback();
+    if (!name.trim()) {
+      setValidation(&quot;Informe seu nome.&quot;);
+      return;
+    }
+
+    if (!isBookableSlot(date, time, new Date())) {
+      setTime(&quot;&quot;);
+      setValidation(&quot;Escolha uma data e um hor&#225;rio futuro da lista de sugest&#245;es.&quot;);
+      return;
+    }
+
+    const msg =
+      `Ol&#225;! 💈 Gostaria de solicitar um agendamento na ${BRAND.name}.\n\n` +
+      `👤 Nome: ${name.trim()}\n` +
+      `✂️ Servi&#231;o: ${service.name}\n` +
+      `💰 Valor informado: ${formatServicePrice(service.price)}\n` +
+      `📅 Data: ${formatDateBR(date)}\n` +
+      `🕒 Hor&#225;rio desejado: ${time}\n\n` +
+      `Esse hor&#225;rio est&#225; dispon&#237;vel? Aguardo sua confirma&#231;&#227;o!`;
+
+    if (IS_DEMO) {
+      setDemoMessage(msg);
+      return;
+    }
+
+    const link = getWhatsAppLink(msg);
+
+    if (!link) {
+      setValidation(
+        &quot;O WhatsApp da barbearia est&#225; indispon&#237;vel no momento. Tente novamente mais tarde.&quot;
+      );
+      return;
+    }
+
+    setFallbackLink(link);
+
+    window.open(link, &quot;_blank&quot;, &quot;noopener,noreferrer&quot;);
+  }
+
+  return (
+    &lt;div className=&quot;site-shell&quot;&gt;
+      &lt;main id=&quot;conteudo&quot; className=&quot;main-content&quot;&gt;
+
+        {/* =========================
+            P&#193;GINA IN&#205;CIO
+        ========================= */}
+
+        {tab === &quot;inicio&quot; &amp;&amp; (
+          &lt;&gt;
+            &lt;section
+              className=&quot;hero&quot;
+              aria-label=&quot;Apresenta&#231;&#227;o da barbearia&quot;
+            &gt;
+              &lt;div className=&quot;hero-light&quot; /&gt;
+
+              &lt;div className=&quot;hero-inner&quot;&gt;
+                &lt;BarberEmblem name={BRAND.name} /&gt;
+                {IS_DEMO &amp;&amp; &lt;p className=&quot;tiny-info&quot;&gt;Site demonstrativo&lt;/p&gt;}
+
+                &lt;h1&gt;
+                  Tradi&#231;&#227;o e estilo
+                  &lt;br /&gt;
+                  &lt;span&gt;em cada corte.&lt;/span&gt;
+                &lt;/h1&gt;
+
+                &lt;div className=&quot;ornament&quot;&gt;
+                  &lt;span /&gt;
+                  &lt;Scissors size={20} /&gt;
+                  &lt;span /&gt;
+                &lt;/div&gt;
+
+                &lt;p className=&quot;hero-copy&quot;&gt;
+                  Seu pr&#243;ximo visual come&#231;a aqui. Escolha um
+                  servi&#231;o e solicite seu hor&#225;rio de forma r&#225;pida
+                  e pr&#225;tica.
+                &lt;/p&gt;
+
+                &lt;button
+                  type=&quot;button&quot;
+                  className=&quot;primary-btn&quot;
+                  onClick={() =&gt; navigate(&quot;agendar&quot;)}
+                &gt;
+                  &lt;CalendarDays size={20} /&gt;
+                  AGENDAR HOR&#193;RIO
+                  &lt;ArrowRight size={19} /&gt;
+                &lt;/button&gt;
+
+                &lt;p className=&quot;tiny-info&quot;&gt;
+                  &lt;CheckCircle2 size={14} /&gt;
+                  Atendimento com hor&#225;rio marcado
+                &lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/section&gt;
+
+            &lt;section className=&quot;section history&quot; aria-labelledby=&quot;history-title&quot;&gt;
+              &lt;div className=&quot;section-top&quot;&gt;
+                &lt;h2 id=&quot;history-title&quot;&gt;Nossa &lt;em&gt;hist&#243;ria&lt;/em&gt;&lt;/h2&gt;
+              &lt;/div&gt;
+              &lt;p&gt;{BRAND.history}&lt;/p&gt;
+            &lt;/section&gt;
+
+            {BRAND.address &amp;&amp; (
+              &lt;section className=&quot;section location&quot; aria-labelledby=&quot;location-title&quot;&gt;
+                &lt;div className=&quot;section-top&quot;&gt;
+                  &lt;h2 id=&quot;location-title&quot;&gt;Como &lt;em&gt;chegar&lt;/em&gt;&lt;/h2&gt;
+                  &lt;p className=&quot;location-address&quot;&gt;
+                    &lt;MapPin size={18} aria-hidden=&quot;true&quot; /&gt;
+                    {BRAND.address}
+                  &lt;/p&gt;
+                &lt;/div&gt;
+                {BRAND.mapEmbedUrl &amp;&amp; (
+                  &lt;iframe
+                    className=&quot;location-map&quot;
+                    src={BRAND.mapEmbedUrl}
+                    title={`Mapa da ${BRAND.name}`}
+                    loading=&quot;lazy&quot;
+                    referrerPolicy=&quot;no-referrer&quot;
+                    allowFullScreen
+                  /&gt;
+                )}
+                &lt;a
+                  className=&quot;primary-btn location-directions&quot;
+                  href={`https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(BRAND.mapCoordinates || BRAND.address)}`}
+                  target=&quot;_blank&quot;
+                  rel=&quot;noopener noreferrer&quot;
+                  aria-label=&quot;Tra&#231;ar rota no Google Maps (abre em nova aba)&quot;
+                &gt;
+                  &lt;MapPin size={19} aria-hidden=&quot;true&quot; /&gt;
+                  TRA&#199;AR ROTA
+                  &lt;ArrowRight size={17} aria-hidden=&quot;true&quot; /&gt;
+                &lt;/a&gt;
+              &lt;/section&gt;
+            )}
+
+            &lt;section className=&quot;section closing&quot;&gt;
+              &lt;Scissors size={30} /&gt;
+
+              &lt;h2&gt;
+                Seu estilo merece
+                &lt;br /&gt;
+                um novo cap&#237;tulo.
+              &lt;/h2&gt;
+
+              &lt;p&gt;
+                {IS_DEMO ? &quot;Experimente o formul&#225;rio de agendamento.&quot; : &quot;Escolha seu hor&#225;rio e converse com a barbearia pelo WhatsApp.&quot;}
+              &lt;/p&gt;
+
+              &lt;button
+                type=&quot;button&quot;
+                className=&quot;primary-btn&quot;
+                onClick={() =&gt; navigate(&quot;agendar&quot;)}
+              &gt;
+                ESCOLHER HOR&#193;RIO
+                &lt;ArrowRight size={18} /&gt;
+              &lt;/button&gt;
+            &lt;/section&gt;
+          &lt;/&gt;
+        )}
+
+        {/* =========================
+            P&#193;GINA AGENDAR
+        ========================= */}
+
+        {tab === &quot;agendar&quot; &amp;&amp; (
+          &lt;section className=&quot;section booking-section&quot;&gt;
+            &lt;div className=&quot;section-top&quot;&gt;
+              &lt;span className=&quot;eyebrow section-eyebrow&quot;&gt;
+                SIMPLES E R&#193;PIDO
+                &lt;span className=&quot;section-ornament&quot; aria-hidden=&quot;true&quot;&gt;
+                  &lt;span className=&quot;section-pole&quot; /&gt;
+                &lt;/span&gt;
+              &lt;/span&gt;
+
+              &lt;h1&gt;
+                Agende seu &lt;em&gt;hor&#225;rio&lt;/em&gt;
+              &lt;/h1&gt;
+
+              &lt;p&gt;
+                Escolha o servi&#231;o, a data e o hor&#225;rio desejado.{&quot; &quot;}
+                {IS_DEMO ? &quot;Ao final, veja uma pr&#233;via da mensagem de agendamento.&quot; : &quot;Ao final, abra o WhatsApp com sua mensagem pronta.&quot;}
+              &lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;form
+              className=&quot;booking-form&quot;
+              onSubmit={submitBooking}
+            &gt;
+              {/* 01 - SERVI&#199;O */}
+
+              &lt;label className=&quot;field-label&quot; htmlFor=&quot;servico&quot;&gt;
+                01 / SERVI&#199;O
+              &lt;/label&gt;
+
+              &lt;select
+                id=&quot;servico&quot;
+                value={serviceId}
+                onChange={(e) =&gt; {
+                  setServiceId(e.target.value);
+                  clearFeedback();
+                }}
+              &gt;
+                {SERVICES.map((s) =&gt; (
+                  &lt;option key={s.id} value={s.id}&gt;
+                    {s.name} — {formatServicePrice(s.price)}
+                  &lt;/option&gt;
+                ))}
+              &lt;/select&gt;
+
+              {/* 02 - DATA */}
+
+              &lt;label className=&quot;field-label&quot; htmlFor=&quot;data&quot;&gt;
+                02 / DATA
+              &lt;/label&gt;
+
+              &lt;input
+                id=&quot;data&quot;
+                type=&quot;date&quot;
+                min={bookingWindow?.today}
+                max={bookingWindow?.maxDate}
+                value={date}
+                disabled={!bookingWindow}
+                onInput={updateBookingDate}
+                onChange={updateBookingDate}
+                required
+              /&gt;
+
+              {/* 03 - HOR&#193;RIO */}
+
+              &lt;fieldset className=&quot;slot-fieldset&quot; aria-describedby=&quot;booking-confirmation&quot;&gt;
+                &lt;legend className=&quot;field-label&quot;&gt;03 / HOR&#193;RIO DE PREFER&#202;NCIA&lt;/legend&gt;
+                &lt;div className=&quot;slot-grid&quot;&gt;
+                  {availableSlots.length ? (
+                    availableSlots.map((slot) =&gt; (
+                      &lt;button
+                        key={slot}
+                        type=&quot;button&quot;
+                        className={`time-slot ${
+                          time === slot ? &quot;selected&quot; : &quot;&quot;
+                        }`}
+                        onClick={() =&gt; {
+                          setTime(slot);
+                          clearFeedback();
+                        }}
+                        aria-pressed={time === slot}
+                      &gt;
+                        {slot}
+                      &lt;/button&gt;
+                    ))
+                  ) : (
+                    &lt;p className=&quot;slot-note&quot;&gt;
+                      {!bookingWindow &amp;&amp; &quot;Carregando hor&#225;rios…&quot;}
+                    {bookingWindow &amp;&amp; (date ? &quot;Sem hor&#225;rios sugeridos para esta data.&quot; : &quot;Escolha uma data para ver os hor&#225;rios.&quot;)}
+                      {date &amp;&amp; &quot; Selecione outro dia.&quot;}
+                    &lt;/p&gt;
+                  )}
+                &lt;/div&gt;
+              &lt;/fieldset&gt;
+
+              {/* 04 - NOME */}
+
+              &lt;label className=&quot;field-label&quot; htmlFor=&quot;nome&quot;&gt;
+                04 / SEU NOME
+              &lt;/label&gt;
+
+              &lt;input
+                id=&quot;nome&quot;
+                type=&quot;text&quot;
+                autoComplete=&quot;name&quot;
+                maxLength={80}
+                placeholder=&quot;Como podemos te chamar?&quot;
+                value={name}
+                onChange={(e) =&gt; {
+                  setName(e.target.value);
+                  clearFeedback();
+                }}
+                required
+              /&gt;
+
+              {/* RESUMO DO AGENDAMENTO */}
+
+              &lt;div className=&quot;booking-summary&quot;&gt;
+                &lt;div&gt;
+                  &lt;span&gt;Servi&#231;o selecionado&lt;/span&gt;
+                  &lt;strong&gt;{service.name}&lt;/strong&gt;
+                &lt;/div&gt;
+
+                &lt;strong&gt;{formatServicePrice(service.price)}&lt;/strong&gt;
+              &lt;/div&gt;
+
+              {/* VALIDA&#199;&#195;O */}
+
+              {validation &amp;&amp; (
+                &lt;p className=&quot;form-error&quot; role=&quot;alert&quot;&gt;
+                  {validation}
+                &lt;/p&gt;
+              )}
+
+              {/* BOT&#195;O WHATSAPP */}
+
+              &lt;button
+                className=&quot;primary-btn submit-btn&quot;
+                type=&quot;submit&quot;
+              &gt;
+                &lt;MessageCircle size={21} /&gt;
+                {IS_DEMO ? &quot;PR&#201;VIA DA MENSAGEM&quot; : &quot;CONTINUAR NO WHATSAPP&quot;}
+                &lt;ArrowRight size={18} /&gt;
+              &lt;/button&gt;
+
+              &lt;div className=&quot;booking-status&quot; role=&quot;status&quot;&gt;
+                {demoMessage &amp;&amp; (
+                  &lt;div className=&quot;form-success&quot;&gt;
+                    &lt;strong&gt;Simula&#231;&#227;o de agendamento&lt;/strong&gt;
+                    &lt;p className=&quot;booking-preview&quot;&gt;{demoMessage}&lt;/p&gt;
+                  &lt;/div&gt;
+                )}
+                {fallbackLink &amp;&amp; (
+                  &lt;p className=&quot;form-success&quot;&gt;
+                    Mensagem pronta para envio. Envie pelo WhatsApp e aguarde a confirma&#231;&#227;o.
+                    {&quot; &quot;}&lt;a
+                      href={fallbackLink}
+                      target=&quot;_blank&quot;
+                      rel=&quot;noopener noreferrer&quot;
+                      onClick={(event) =&gt; {
+                        if (isBookableSlot(date, time, new Date())) return;
+                        event.preventDefault();
+                        setFallbackLink(null);
+                        setTime(&quot;&quot;);
+                        setValidation(&quot;Esse hor&#225;rio j&#225; passou. Escolha outro hor&#225;rio.&quot;);
+                      }}
+                    &gt;
+                      Abrir WhatsApp manualmente (nova aba)
+                    &lt;/a&gt;
+                  &lt;/p&gt;
+                )}
+              &lt;/div&gt;
+
+              &lt;p className=&quot;small-disclaimer&quot; id=&quot;booking-confirmation&quot;&gt;
+                &lt;ShieldCheck size={16} /&gt;
+                &lt;span&gt;
+                  {IS_DEMO
+                    ? &quot;Modo demonstrativo. Nenhuma solicita&#231;&#227;o &#233; enviada.&quot;
+                    : &quot;Envie a mensagem pelo WhatsApp e aguarde a confirma&#231;&#227;o da barbearia.&quot;}
+                &lt;/span&gt;
+              &lt;/p&gt;
+            &lt;/form&gt;
+
+            &lt;p className=&quot;editable-note&quot;&gt;
+              {IS_DEMO ? &quot;Os hor&#225;rios exibidos s&#227;o exemplos.&quot; : &quot;Os hor&#225;rios s&#227;o sugest&#245;es. Consulte a disponibilidade pelo WhatsApp.&quot;}
+            &lt;/p&gt;
+          &lt;/section&gt;
+        )}
+
+        {/* =========================
+            P&#193;GINA SERVI&#199;OS
+        ========================= */}
+
+        {tab === &quot;servicos&quot; &amp;&amp; (
+          &lt;section className=&quot;section services-page&quot;&gt;
+            &lt;div className=&quot;section-top&quot;&gt;
+              &lt;span className=&quot;eyebrow section-eyebrow&quot;&gt;
+                CUIDADO EM CADA DETALHE
+                &lt;span className=&quot;section-ornament section-ornament--scissors&quot; aria-hidden=&quot;true&quot;&gt;
+                  &lt;Scissors size={23} /&gt;
+                &lt;/span&gt;
+              &lt;/span&gt;
+
+              &lt;h1&gt;
+                Os nossos &lt;em&gt;servi&#231;os&lt;/em&gt;
+              &lt;/h1&gt;
+
+              &lt;p&gt;
+                Escolha seu atendimento favorito e pe&#231;a um
+                hor&#225;rio com apenas alguns toques.
+              &lt;/p&gt;
+            &lt;/div&gt;
+
+            {SERVICES.map((s, i) =&gt; (
+              &lt;article className=&quot;service-card&quot; key={s.id}&gt;
+                &lt;div className=&quot;service-head&quot;&gt;
+                  &lt;span className=&quot;service-number&quot;&gt;
+                    0{i + 1}
+                  &lt;/span&gt;
+                  &lt;Scissors size={22} /&gt;
+                &lt;/div&gt;
+
+                &lt;h2&gt;{s.name}&lt;/h2&gt;
+
+                &lt;p&gt;{s.description}&lt;/p&gt;
+
+                &lt;div className=&quot;service-card-footer&quot;&gt;
+                  &lt;div&gt;
+                    &lt;strong&gt;{formatServicePrice(s.price)}&lt;/strong&gt;
+
+                    &lt;small&gt;
+                      &lt;Clock3 size={13} /&gt;
+                      {BRAND.catalogConfirmed ? `${s.minutes} minutos` : `${s.minutes} minutos &#183; exemplo`}
+                    &lt;/small&gt;
+                  &lt;/div&gt;
+
+                  &lt;button
+                    type=&quot;button&quot;
+                    onClick={() =&gt; navigate(&quot;agendar&quot;, s.id)}
+                    aria-label={`Agendar ${s.name}`}
+                  &gt;
+                    &lt;ArrowRight size={22} /&gt;
+                  &lt;/button&gt;
+                &lt;/div&gt;
+              &lt;/article&gt;
+            ))}
+
+            &lt;p className=&quot;editable-note&quot;&gt;
+              {IS_DEMO ? &quot;Valores e dura&#231;&#245;es ilustrativos.&quot; : &quot;Consulte valores e dura&#231;&#245;es pelo WhatsApp.&quot;}
+            &lt;/p&gt;
+          &lt;/section&gt;
+        )}
+
+        {/* =========================
+            P&#193;GINA PERFIL
+        ========================= */}
+
+        {tab === &quot;perfil&quot; &amp;&amp; (
+          &lt;section className=&quot;section profile-page&quot;&gt;
+            &lt;div className=&quot;section-top&quot;&gt;
+              &lt;span className=&quot;eyebrow&quot;&gt;
+                SEU ESPA&#199;O
+              &lt;/span&gt;
+
+              &lt;h1&gt;
+                &#193;rea do &lt;em&gt;cliente&lt;/em&gt;
+              &lt;/h1&gt;
+
+              &lt;p&gt;
+                Na primeira vers&#227;o, voc&#234; pode solicitar
+                agendamentos sem criar uma conta.
+              &lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;div className=&quot;profile-card&quot;&gt;
+              &lt;div className=&quot;profile-icon&quot;&gt;
+                &lt;UserRound size={34} /&gt;
+              &lt;/div&gt;
+
+              &lt;h2&gt;
+                Sem cadastro, sem complica&#231;&#227;o.
+              &lt;/h2&gt;
+
+              &lt;p&gt;
+                {IS_DEMO
+                  ? &quot;Escolha um servi&#231;o e simule um pedido de agendamento.&quot;
+                  : &quot;Envie a solicita&#231;&#227;o pelo WhatsApp da barbearia. Para consultar ou alterar um pedido, use a mesma conversa.&quot;}
+              &lt;/p&gt;
+
+              &lt;button
+                type=&quot;button&quot;
+                className=&quot;primary-btn&quot;
+                onClick={() =&gt; navigate(&quot;agendar&quot;)}
+              &gt;
+                FAZER AGENDAMENTO
+                &lt;ArrowRight size={18} /&gt;
+              &lt;/button&gt;
+            &lt;/div&gt;
+
+
+          &lt;/section&gt;
+        )}
+
+        {/* =========================
+            RODAP&#201;
+        ========================= */}
+
+        &lt;footer className=&quot;footer&quot;&gt;
+          &lt;strong&gt;{BRAND.name.toUpperCase()}&lt;/strong&gt;
+          {BRAND.address &amp;&amp; (
+            &lt;p className=&quot;footer-icons&quot;&gt;&lt;MapPin size={14} /&gt;{BRAND.address}&lt;/p&gt;
+          )}
+          {BRAND.instagramUrl &amp;&amp; (
+            &lt;div className=&quot;social-row&quot;&gt;
+              &lt;Instagram size={17} /&gt;
+              &lt;a href={BRAND.instagramUrl}&gt;Instagram&lt;/a&gt;
+            &lt;/div&gt;
+          )}
+
+          &lt;small&gt;
+            &#169; {BRAND.name}
+          &lt;/small&gt;
+        &lt;/footer&gt;
+      &lt;/main&gt;
+
+      {/* =========================
+          MENU INFERIOR
+      ========================= */}
+
+      &lt;nav
+        className=&quot;bottom-nav&quot;
+        aria-label=&quot;Navega&#231;&#227;o principal&quot;
+      &gt;
+        {tabs.map(({ id, label, Icon }) =&gt; (
+          &lt;Link
+            key={id}
+            href={PATHS[id]}
+            aria-current={tab === id ? &quot;page&quot; : undefined}
+            className={`nav-tab ${
+              tab === id ? &quot;active&quot; : &quot;&quot;
+            }`}
+          &gt;
+            &lt;Icon
+              size={23}
+              strokeWidth={tab === id ? 2.3 : 1.9}
+            /&gt;
+
+            &lt;span&gt;{label}&lt;/span&gt;
+          &lt;/Link&gt;
+        ))}
+      &lt;/nav&gt;
+
+    &lt;/div&gt;
+  );
+}
+</code></pre></details>
+<details><summary>lib/booking.ts</summary><pre><code>export const BOOKING_TIME_ZONE = &quot;America/Sao_Paulo&quot;;
+export const BOOKING_WINDOW_DAYS = 60;
+export const BOOKING_SLOTS = [
+  &quot;09:00&quot;, &quot;09:45&quot;, &quot;10:30&quot;, &quot;11:15&quot;, &quot;13:30&quot;,
+  &quot;14:15&quot;, &quot;15:00&quot;, &quot;15:45&quot;, &quot;16:30&quot;, &quot;17:15&quot;,
+] as const;
+export const CLOSED_WEEKDAYS: readonly number[] = [0];
+
+const saoPauloClock = new Intl.DateTimeFormat(&quot;en-CA&quot;, {
+  timeZone: BOOKING_TIME_ZONE,
+  year: &quot;numeric&quot;,
+  month: &quot;2-digit&quot;,
+  day: &quot;2-digit&quot;,
+  hour: &quot;2-digit&quot;,
+  minute: &quot;2-digit&quot;,
+  hourCycle: &quot;h23&quot;,
+});
+
+export function getBookingWindow(now: Date) {
+  const parts = Object.fromEntries(saoPauloClock.formatToParts(now).map(({ type, value }) =&gt; [type, value]));
+  const today = `${parts.year}-${parts.month}-${parts.day}`;
+  const lastDay = new Date(`${today}T00:00:00Z`);
+  lastDay.setUTCDate(lastDay.getUTCDate() + BOOKING_WINDOW_DAYS);
+  return { today, maxDate: lastDay.toISOString().slice(0, 10), time: `${parts.hour}:${parts.minute}` };
+}
+
+export function getAvailableBookingSlots(date: string, now: Date) {
+  const { today, maxDate, time } = getBookingWindow(now);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date &lt; today || date &gt; maxDate) return [];
+
+  const calendarDate = new Date(`${date}T00:00:00Z`);
+  if (!Number.isFinite(calendarDate.getTime()) || calendarDate.toISOString().slice(0, 10) !== date) return [];
+  if (CLOSED_WEEKDAYS.includes(calendarDate.getUTCDay())) return [];
+
+  return BOOKING_SLOTS.filter((slot) =&gt; date &gt; today || slot &gt; time);
+}
+
+export function isBookableSlot(date: string, time: string, now: Date) {
+  return getAvailableBookingSlots(date, now).some((slot) =&gt; slot === time);
+}</code></pre></details>
+<details><summary>lib/config.ts</summary><pre><code>import { makeWhatsAppLink } from &quot;./whatsapp&quot;;
+
+export const BRAND = {
+  name: &quot;Barbearia&quot;,
+  history: &quot;A tradi&#231;&#227;o da barbearia come&#231;a na cadeira: uma boa conversa, um corte feito com cuidado e aten&#231;&#227;o aos detalhes. &#201; esse jeito de atender que inspira nosso trabalho, do corte cl&#225;ssico ao acabamento da barba.&quot;,
+  address: &quot;&quot;,
+  mapEmbedUrl: &quot;&quot;,
+  mapCoordinates: &quot;&quot;,
+  instagramUrl: &quot;&quot;,
+  catalogConfirmed: false,
+};
+
+/** Valores e dura&#231;&#245;es EXEMPLO. Ajustar com o barbeiro antes de publicar. */
+export const SERVICES = [
+  { id: &quot;corte&quot;, name: &quot;Corte masculino&quot;, price: 35, minutes: 40, description: &quot;Um corte do seu jeito, com aten&#231;&#227;o aos detalhes.&quot; },
+  { id: &quot;barba&quot;, name: &quot;Barba&quot;, price: 25, minutes: 30, description: &quot;Contorno, acabamento e cuidado com a barba.&quot; },
+  { id: &quot;combo&quot;, name: &quot;Corte + barba&quot;, price: 55, minutes: 70, description: &quot;A experi&#234;ncia completa para renovar o visual.&quot; }
+] as const;
+
+export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_BARBER_WHATSAPP || &quot;&quot;;
+export const IS_DEMO = !WHATSAPP_NUMBER;
+export const formatBRL = (value: number) =&gt; new Intl.NumberFormat(&quot;pt-BR&quot;, { style: &quot;currency&quot;, currency: &quot;BRL&quot; }).format(value);
+export function formatDateBR(date: string) {
+  const [year, month, day] = date.split(&quot;-&quot;);
+  return `${day}/${month}/${year}`;
+}
+export function formatServicePrice(value: number) {
+  return BRAND.catalogConfirmed ? formatBRL(value) : `${formatBRL(value)} (exemplo)`;
+}
+
+export function getWhatsAppLink(message: string) {
+  return makeWhatsAppLink(WHATSAPP_NUMBER, message);
+}</code></pre></details>
+<details><summary>lib/whatsapp.ts</summary><pre><code>export function isValidWhatsAppNumber(value: string | undefined): value is string {
+  return typeof value === &quot;string&quot; &amp;&amp; /^55[1-9][0-9][2-9][0-9]{7,8}$/.test(value);
+}
+
+export function makeWhatsAppLink(number: string | undefined, message: string) {
+  if (!isValidWhatsAppNumber(number)) return null;
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}</code></pre></details>
+  </main>
+</body>
+</html>

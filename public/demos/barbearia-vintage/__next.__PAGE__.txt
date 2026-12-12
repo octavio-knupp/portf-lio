@@ -1,0 +1,26 @@
+1:"$Sreact.fragment"
+2:I[1894,[],""]
+3:I[4108,[],""]
+7:"static/chunks/866-ad5ac37ec924fe44.js"
+8:"static/chunks/8-8290b44039c5a2f6.js"
+9:"static/chunks/app/page-7301fa1ab4051186.js"
+a:I[2008,["866","$7","8","$8","974","$9"],"BarberApp"]
+b:I[3695,[],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[3695,[],"$f"]
+11:"MetadataBoundary"
+12:I[3695,[],"$11"]
+13:I[8590,[],"IconMark"]
+:HL["/demos/barbearia-vintage/_next/static/css/dec3c45069e5353b.css","style"]
+5:X
+6:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$La",null,{}],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$5"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/demos/barbearia-vintage/_next/static/css/dec3c45069e5353b.css","precedence":"next"}]],["$","html",null,{"lang":"pt-BR","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@4","v":null,"s":"$5"},"c":"$Q6"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0b1933"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Barbearia | Cortes e agendamento"}],["$","meta","1",{"name":"description","content":"Consulte os serviços e escolha um horário para seu próximo corte."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/demos/barbearia-vintage/icon.svg?ba4384570501f17c","type":"image/svg+xml","sizes":"any"}],["$","$L13","4",{}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$5"}},"a":"$@15","u":"$@16","b":"Lud1VIZafQwdlW7CqDFXt"}
+d:null
+5:300
+16:true
+5:C
+15:0
+4:"$undefined"
+14:"$undefined"
+e:"$undefined"

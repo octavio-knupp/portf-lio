@@ -1,0 +1,36 @@
+﻿.site-footer {
+  border-block-start: 1px solid rgb(0 230 118 / 18%);
+  background: var(--color-card);
+}
+
+.footer-layout,
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.footer-layout {
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 1.5rem;
+}
+
+.footer-credits p {
+  margin-block-start: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.footer-actions {
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.footer-actions .action {
+  gap: 0.5rem;
+}
+
+.footer-actions .footer-social {
+  inline-size: 2.75rem;
+  padding: 0;
+}

@@ -1,0 +1,46 @@
+﻿.about h2 {
+  margin-block-end: 1.5rem;
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.about-copy {
+  display: grid;
+  gap: 1rem;
+  max-inline-size: 60ch;
+}
+
+.about-highlights {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.about-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid rgb(0 230 118 / 15%);
+  border-radius: 0.625rem;
+  background: var(--color-card);
+}
+
+.about-highlights svg {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  color: var(--color-accent);
+}
+
+@media (max-width: 48rem) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,79 @@
+﻿.experience-timeline {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  margin-inline-start: 0.375rem;
+  padding: 0;
+  padding-inline-start: clamp(1rem, 3vw, 1.75rem);
+  border-inline-start: 1px solid rgb(0 230 118 / 25%);
+  list-style: none;
+}
+
+.experience-entry {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.experience-entry::before {
+  position: absolute;
+  inset-block-start: 1.5rem;
+  inset-inline-start: calc(-1 * clamp(1rem, 3vw, 1.75rem) - 0.375rem);
+  inline-size: 0.6875rem;
+  block-size: 0.6875rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  content: '';
+}
+
+.experience-card {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid rgb(245 245 245 / 10%);
+  border-radius: 0.75rem;
+  background: var(--color-card);
+  overflow-wrap: anywhere;
+}
+
+.experience-card h3 {
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+}
+
+.experience-responsibilities {
+  display: grid;
+  gap: 0.375rem;
+  padding-inline-start: 1.25rem;
+  color: var(--color-text-muted);
+}
+
+.experience-responsibilities li::marker {
+  color: var(--color-accent-secondary);
+}
+
+.experience-achievement {
+  padding: 0.875rem 1rem;
+  border-inline-start: 2px solid var(--color-accent);
+  border-radius: 0.375rem;
+  background: rgb(0 230 118 / 6%);
+}
+
+.experience-achievement h4 {
+  margin: 0 0 0.375rem;
+  color: var(--color-accent);
+}
+
+.experience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-tags li {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid rgb(0 230 118 / 22%);
+  border-radius: 0.375rem;
+  color: var(--color-text);
+  font: 0.8125rem/1.5 var(--font-mono);
+}

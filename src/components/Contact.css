@@ -1,0 +1,38 @@
+﻿.contact > p {
+  margin-block-start: 0.75rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-block-size: 4.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgb(0 230 118 / 20%);
+  border-radius: 0.75rem;
+  background: var(--color-card);
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color var(--transition-duration) ease, background-color var(--transition-duration) ease;
+}
+
+.contact-card svg {
+  flex: none;
+  color: var(--color-accent);
+}
+
+a.contact-card:is(:hover, :focus-visible) {
+  border-color: var(--color-accent);
+  background: rgb(0 230 118 / 8%);
+  color: var(--color-text);
+}

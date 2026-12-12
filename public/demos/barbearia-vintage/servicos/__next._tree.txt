@@ -1,0 +1,4 @@
+:HL["/demos/barbearia-vintage/_next/static/css/dec3c45069e5353b.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"servicos","h":96,"c":"$Q2"}]]
+0:{"b":"Lud1VIZafQwdlW7CqDFXt","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
