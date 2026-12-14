@@ -30,14 +30,24 @@ export function Projects() {
                       <a
                         className="action action-primary"
                         href={demoUrl}
-                        target={demoUrl.startsWith('https://') ? '_blank' : undefined}
-                        rel={demoUrl.startsWith('https://') ? 'noopener noreferrer' : undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         aria-label={'Projeto: ' + name}
                       >
                         Projeto
                       </a>
                     )}
-                    {codeUrl && <a className="action" href={codeUrl} aria-label={'Código de ' + name}>Código</a>}
+                    {codeUrl && (
+                      <a
+                        className="action"
+                        href={codeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={'Código de ' + name}
+                      >
+                        Código
+                      </a>
+                    )}
                   </div>
                 )}
               </div>
@@ -46,7 +56,9 @@ export function Projects() {
         ))}
       </ul>
 
-      <a className="action projects-github" href={githubProjectsUrl}>Ver todos os projetos no GitHub</a>
+      <a className="action projects-github" href={githubProjectsUrl} target="_blank" rel="noopener noreferrer">
+        Ver todos os projetos no GitHub
+      </a>
     </section>
   )
 }
