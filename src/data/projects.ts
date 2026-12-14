@@ -49,14 +49,15 @@ export const projects: Project[] = [
   {
     id: 'next-pay',
     name: 'Next Pay',
-    description: 'Aplicação acadêmica desenvolvida em equipe para gerenciar clientes, mensalidades e vencimentos, com checkout de planos e lembretes pelo WhatsApp.',
+    description: 'Sistema em Python e Django para gestão de assinaturas e automação de cobranças. O modo demonstração usa dados fictícios e simula cobranças.',
     technologies: ['Python', 'Django', 'HTML', 'CSS', 'JavaScript', 'Stripe'],
     image: {
       src: import.meta.env.BASE_URL + 'projects/next-pay.webp',
-      alt: 'Tela de login da aplicação Next Pay',
+      alt: 'Tela inicial do Next Pay com o botão Acessar demonstração',
       width: 1034,
       height: 557,
     },
+    demoUrl: 'https://octavionextpay.pythonanywhere.com/',
     codeUrl: 'https://github.com/octavio-knupp/Gestao-De-Assinaturas',
   },
 ]

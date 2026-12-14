@@ -27,7 +27,13 @@ export function Projects() {
                 {(codeUrl || demoUrl) && (
                   <div className="project-actions">
                     {demoUrl && (
-                      <a className="action action-primary" href={demoUrl} aria-label={'Projeto: ' + name}>
+                      <a
+                        className="action action-primary"
+                        href={demoUrl}
+                        target={demoUrl.startsWith('https://') ? '_blank' : undefined}
+                        rel={demoUrl.startsWith('https://') ? 'noopener noreferrer' : undefined}
+                        aria-label={'Projeto: ' + name}
+                      >
                         Projeto
                       </a>
                     )}
