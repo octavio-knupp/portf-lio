@@ -1,25 +1,54 @@
+import type { Messages } from '../i18n/content'
+
+export const getExperienceTitle = (t: Messages['experiences']) => t.title
+
 export type ProfessionalExperience = {
   id: string
+  company: string
   role: string
+  employmentType: string
+  period: string
+  location: string
+  workMode: string
   responsibilities: string[]
-  achievement?: string
-  technologies: string[]
+  project?: {
+    title: string
+    summary: string
+    details: { title: string; text: string }[]
+  }
 }
 
-export const experiences: ProfessionalExperience[] = [
+export const getExperiences = (t: Messages['experiences']): ProfessionalExperience[] => [
   {
-    id: 'python-rpa',
-    role: 'Desenvolvedor Python | RPA',
+    id: 'grupo-gps',
+    company: 'Grupo GPS',
+    role: t.role,
+    employmentType: t.contract,
+    period: t.period,
+    location: t.location,
+    workMode: t.mode,
     responsibilities: [
-      'Desenvolvimento e manutenção de robôs RPA em ambientes de produção.',
-      'Automação de processos operacionais.',
-      'Integração de sistemas e APIs.',
-      'Processamento e manipulação de dados.',
-      'Monitoramento de automações e gerenciamento de logs.',
-      'Investigação e resolução de falhas nas automações.',
+      t.development,
+      t.automation,
+      t.data,
     ],
-    achievement:
-      'Implementei uma solução de recuperação automática das automações após quedas de energia, utilizando configurações de BIOS, Agendador de Tarefas do Windows, scripts BAT e OpenVPN, reduzindo a necessidade de intervenção manual na retomada dos robôs.',
-    technologies: ['Python', 'RPA', 'APIs', 'BIOS', 'Agendador de Tarefas do Windows', 'BAT', 'OpenVPN'],
+    project: {
+      title: t.project,
+      summary: t.summary,
+      details: [
+        {
+          title: t.collection,
+          text: t.validation,
+        },
+        {
+          title: t.imports,
+          text: t.recovery,
+        },
+        {
+          title: t.reports,
+          text: t.delivery,
+        },
+      ],
+    },
   },
 ]

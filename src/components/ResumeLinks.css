@@ -1,0 +1,48 @@
+.resume-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.resume-links:empty {
+  display: none;
+}
+
+.contact .resume-links {
+  margin-block-start: 1rem;
+}
+
+.resume-actions {
+  display: flex;
+}
+
+.resume-actions .action:first-child {
+  gap: 0.5rem;
+  padding-inline: 0.875rem;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.resume-actions span {
+  color: var(--color-text-muted);
+  font: 0.75rem var(--font-mono);
+}
+
+.resume-actions [download] {
+  min-inline-size: 2.75rem;
+  padding: 0.5rem;
+  border-inline-start: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  color: var(--color-accent);
+}
+
+@media (max-width: 30rem) {
+  .contact .resume-actions {
+    flex: 1 1 100%;
+  }
+
+  .contact .resume-actions a:first-child {
+    flex: 1;
+  }
+}

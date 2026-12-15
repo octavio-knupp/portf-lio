@@ -1,6 +1,6 @@
-﻿import type { contactChannels } from '../data/contact'
+import type { getContactChannels } from '../data/contact'
 
-type Channel = (typeof contactChannels)[number]['id']
+type Channel = ReturnType<typeof getContactChannels>[number]['id']
 
 const paths: Record<Channel, string> = {
   email: 'M3 6h18v12H3Zm0 1 9 6 9-6',

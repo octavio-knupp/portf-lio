@@ -1,4 +1,14 @@
-﻿import { contact } from './contact'
+import type { Messages } from '../i18n/content'
+import { contact } from './contact'
+
+export const getProjectCopy = (t: Messages['projects']) => ({
+  title: t.title,
+  previewUnavailable: t.preview,
+  technologies: t.technologies,
+  demo: t.demo,
+  code: t.code,
+  github: t.github,
+})
 
 export type Project = {
   id: string
@@ -17,15 +27,15 @@ export type Project = {
 
 export const githubProjectsUrl = contact.github + '?tab=repositories'
 
-export const projects: Project[] = [
+export const getProjects = (t: Messages['projects']): Project[] => [
   {
     id: 'barbearia-vintage',
     name: 'Barbearia Vintage',
-    description: 'Site responsivo de barbearia com catálogo de serviços e formulário demonstrativo de solicitação de horários pelo WhatsApp.',
+    description: t.barber,
     technologies: ['Next.js', 'React', 'TypeScript', 'CSS'],
     image: {
       src: import.meta.env.BASE_URL + 'projects/barbearia-vintage.webp',
-      alt: 'Página inicial da demonstração da Barbearia Vintage',
+      alt: t.barberAlt,
       width: 1034,
       height: 557,
     },
@@ -35,11 +45,11 @@ export const projects: Project[] = [
   {
     id: 'lucio-gesso',
     name: 'Lucio Gesso',
-    description: 'Site institucional de serviços de gesso e drywall, com galeria de trabalhos e solicitação de orçamento pelo WhatsApp.',
+    description: t.plaster,
     technologies: ['HTML', 'CSS', 'JavaScript'],
     image: {
       src: import.meta.env.BASE_URL + 'demos/lucio-gesso/previa.webp',
-      alt: 'Página inicial da Lucio Gesso com apresentação dos serviços de gesso e drywall',
+      alt: t.plasterAlt,
       width: 1034,
       height: 557,
     },
@@ -49,11 +59,11 @@ export const projects: Project[] = [
   {
     id: 'next-pay',
     name: 'Next Pay',
-    description: 'Sistema em Python e Django para gestão de assinaturas e automação de cobranças. O modo demonstração usa dados fictícios e simula cobranças.',
+    description: t.nextPay,
     technologies: ['Python', 'Django', 'HTML', 'CSS', 'JavaScript', 'Stripe'],
     image: {
       src: import.meta.env.BASE_URL + 'projects/next-pay.webp',
-      alt: 'Tela inicial do Next Pay com o botão Acessar demonstração',
+      alt: t.nextPayAlt,
       width: 1034,
       height: 557,
     },

@@ -1,4 +1,18 @@
-﻿:root {
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
   color-scheme: dark;
   --color-background: #090D0F;
   --color-card: #111719;
@@ -9,7 +23,7 @@
 
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --container-max: 70rem;
+  --container-max: clamp(70rem, 72vw, 88rem);
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --section-space: clamp(2rem, 4.5vw, 4rem);
   --transition-duration: 180ms;
@@ -24,7 +38,7 @@
 }
 
 html {
-  scroll-padding-block-start: calc(var(--header-height) + var(--gutter));
+  scroll-padding-block-start: calc(var(--header-height) + 0.75rem);
 }
 
 body {
@@ -86,7 +100,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 3px solid var(--color-accent);
   outline-offset: 4px;
 }
 
@@ -133,9 +147,16 @@ main > section + section {
 }
 
 main > section + section > h2 {
+  text-wrap: balance;
   display: flex;
   align-items: center;
   gap: clamp(0.625rem, 2vw, 1rem);
+}
+
+@media (min-width: 120rem) {
+  :root {
+    font-size: 112.5%;
+  }
 }
 
 main > section + section > h2::after {
@@ -148,27 +169,22 @@ main > section + section > h2::after {
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 70%) {
-    :is(.about-layout, .technology-card, .experience-card, .project-card, .contact-card) {
+    :is(.about-layout, .technology-group, .experience-card, .education-card, .certification-card, .achievement-card, .project-card, .contact-card) {
       animation: section-enter auto ease-out both;
       animation-timeline: view();
       animation-range: entry var(--entry-start, 0%) entry var(--entry-end, 55%);
     }
 
-    :is(.technology-card, .project-card):nth-child(2),
+    .project-card:nth-child(2),
     .contact-grid li:nth-child(2) .contact-card {
       --entry-start: 10%;
       --entry-end: 65%;
     }
 
-    :is(.technology-card, .project-card):nth-child(3),
+    .project-card:nth-child(3),
     .contact-grid li:nth-child(3) .contact-card {
       --entry-start: 20%;
       --entry-end: 75%;
-    }
-
-    .technology-card:nth-child(4) {
-      --entry-start: 30%;
-      --entry-end: 85%;
     }
   }
 }

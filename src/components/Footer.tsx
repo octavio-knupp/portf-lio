@@ -1,10 +1,12 @@
-﻿import { anchors, contactChannels } from '../data/contact'
+import { useLanguage } from '../i18n/useLanguage'
+import { anchors } from '../data/contact'
 import { ContactIcon } from './ContactIcon'
 import './Footer.css'
 
 const copyrightYear = new Date().getFullYear()
 
 export function Footer() {
+  const { ui, contactChannels } = useLanguage()
   return (
     <footer className="site-footer">
       <div className="container footer-layout">
@@ -12,7 +14,7 @@ export function Footer() {
           <a className="wordmark" href={anchors.home}>
             <span aria-hidden="true">&lt;/&gt;</span> Octavio Lucio
           </a>
-          <p>© {copyrightYear} Octavio Lucio. Desenvolvido com React e TypeScript.</p>
+          <p>© {copyrightYear} Octavio Lucio. {ui.credits}</p>
         </div>
 
         <div className="footer-actions">
@@ -22,7 +24,7 @@ export function Footer() {
             </a>
           ))}
           <a className="action" href={anchors.home}>
-            <span aria-hidden="true">↑</span> Voltar ao topo
+            <span aria-hidden="true">↑</span> {ui.top}
           </a>
         </div>
       </div>

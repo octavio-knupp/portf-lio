@@ -81,6 +81,7 @@
 
 .project-actions .action {
   flex: 1 1 auto;
+  padding-inline: 0.625rem;
 }
 
 .projects-github {
@@ -91,13 +92,19 @@
   border-color: var(--color-accent);
 }
 
-@media (min-width: 34rem) {
-  .projects-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .project-card article {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+  }
+
+  .project-preview {
+    border: 0;
   }
 }
 
-@media (min-width: 54rem) {
+@media (min-width: 60rem) {
   .projects-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

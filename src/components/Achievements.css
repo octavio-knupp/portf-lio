@@ -1,0 +1,41 @@
+.achievement-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-block-start: 1.5rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid rgb(0 230 118 / 20%);
+  border-radius: 0.75rem;
+  background: var(--color-card);
+  overflow-wrap: anywhere;
+}
+
+.achievement-rank {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 0.625rem;
+  background: rgb(0 230 118 / 7%);
+  color: var(--color-accent);
+  font-size: clamp(1.375rem, 3vw, 2rem);
+  font-weight: 700;
+}
+
+.achievement-info {
+  display: grid;
+  flex: 1 1 22rem;
+  min-inline-size: 0;
+  gap: 0.375rem;
+  justify-items: start;
+}
+
+.achievement-info h3 {
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+}
+
+.achievement-info strong {
+  color: var(--color-accent);
+  font-weight: 500;
+}

@@ -15,6 +15,13 @@ dist-ssr
 .env.*
 !.env.example
 .vercel/
+*.pem
+*.key
+*.p12
+*.pfx
+*.tsbuildinfo
+*.report.html
+*.report.json
 
 # Editor directories and files
 .vscode/*

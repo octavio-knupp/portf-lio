@@ -1,0 +1,102 @@
+.certification-totals,
+.certification-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.certification-totals {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 1.5rem 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.certification-totals dd {
+  margin: 0;
+  font: 600 1.375rem/1.5 var(--font-mono);
+  color: var(--color-accent);
+}
+
+.certification-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.certification-card {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: var(--color-card);
+  border: 1px solid var(--section-border);
+  border-radius: 0.75rem;
+  overflow-wrap: anywhere;
+  font-size: 0.9375rem;
+}
+
+.certification-card[data-featured] {
+  grid-column: 1 / -1;
+  border-color: rgb(0 230 118 / 35%);
+  border-inline-start: 3px solid var(--color-accent);
+}
+
+.certification-card[data-featured] h3 {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+}
+
+.certification-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+}
+
+.certification-meta [data-status] {
+  padding: 0.125rem 0.625rem;
+  border-radius: 1rem;
+  background: rgb(0 230 118 / 8%);
+}
+
+.certification-meta [data-status="ongoing"] {
+  background: rgb(245 245 245 / 8%);
+  color: var(--color-text);
+}
+
+.certification-facts {
+  color: var(--color-text);
+}
+
+.certification-card summary {
+  min-block-size: 2.25rem;
+  padding-block: 0.375rem;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.certification-card ul {
+  margin-block-start: 0.75rem;
+}
+
+.credential {
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--section-border);
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 48rem) {
+  .certification-totals {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 60rem) {
+  .certification-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .certification-grid:has(details[open]) {
+    align-items: start;
+  }
+}

@@ -1,10 +1,12 @@
-﻿import { githubProjectsUrl, projects } from '../data/projects'
+import { useLanguage } from '../i18n/useLanguage'
+import { githubProjectsUrl } from '../data/projects'
 import './Projects.css'
 
 export function Projects() {
+  const { projectCopy, projects } = useLanguage()
   return (
     <section className="projects" id="projetos" aria-labelledby="projetos-titulo">
-      <h2 id="projetos-titulo">Projetos</h2>
+      <h2 id="projetos-titulo">{projectCopy.title}</h2>
       <ul className="projects-grid" role="list">
         {projects.map(({ id, name, description, technologies, image, codeUrl, demoUrl }) => (
           <li className="project-card" key={id}>
@@ -13,14 +15,14 @@ export function Projects() {
                 {image ? (
                   <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
                 ) : (
-                  <span className="project-preview-empty">Prévia indisponível</span>
+                  <span className="project-preview-empty">{projectCopy.previewUnavailable}</span>
                 )}
               </div>
               <div className="project-content">
                 <h3>{name}</h3>
                 {description && <p>{description}</p>}
                 {!!technologies?.length && (
-                  <ul className="project-tags" role="list" aria-label="Tecnologias utilizadas">
+                  <ul className="project-tags" role="list" aria-label={projectCopy.technologies}>
                     {technologies.map((technology) => <li key={technology}>{technology}</li>)}
                   </ul>
                 )}
@@ -32,9 +34,9 @@ export function Projects() {
                         href={demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={'Projeto: ' + name}
+                        aria-label={projectCopy.demo + ' — ' + name}
                       >
-                        Projeto
+                        {projectCopy.demo}
                       </a>
                     )}
                     {codeUrl && (
@@ -43,9 +45,9 @@ export function Projects() {
                         href={codeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={'Código de ' + name}
+                        aria-label={projectCopy.code + ' — ' + name}
                       >
-                        Código
+                        {projectCopy.code}
                       </a>
                     )}
                   </div>
@@ -57,7 +59,7 @@ export function Projects() {
       </ul>
 
       <a className="action projects-github" href={githubProjectsUrl} target="_blank" rel="noopener noreferrer">
-        Ver todos os projetos no GitHub
+        {projectCopy.github}
       </a>
     </section>
   )

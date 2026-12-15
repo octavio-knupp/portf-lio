@@ -1,39 +1,42 @@
-﻿import { technologyGroups } from '../data/technologies'
+import { useLanguage } from '../i18n/useLanguage'
 import './Technologies.css'
 
 export function Technologies() {
+  const { technologyCopy, technologyGroups } = useLanguage()
   return (
     <section className="technologies" id="tecnologias" aria-labelledby="tecnologias-titulo">
-      <h2 id="tecnologias-titulo">Tecnologias e competências</h2>
-      <p>Ferramentas e tecnologias que utilizo no desenvolvimento de soluções.</p>
+      <h2 id="tecnologias-titulo">{technologyCopy.title}</h2>
+      <p>{technologyCopy.intro}</p>
 
-      {technologyGroups.map(({ title, items, featured }) => (
-        <div className="technology-group" data-featured={featured} key={title}>
-          <h3>{title}</h3>
-          <ul className="technology-grid" role="list">
-            {items.map((technology) => (
-              <li className="technology-card" key={technology.name}>
-                {'iconFile' in technology ? (
-                  <img src={import.meta.env.BASE_URL + 'icons/' + technology.iconFile} alt="" />
-                ) : (
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d={technology.iconPath} />
-                  </svg>
-                )}
-                <span>{technology.name}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <div className="technology-groups">
+        {technologyGroups.map(({ title, items, learning }) => (
+          <div className="technology-group" data-learning={learning} key={title}>
+            <h3>{title}</h3>
+            <ul className="technology-grid" role="list">
+              {items.map((technology) => (
+                <li className="technology-card" data-primary={technology.primary} key={technology.name}>
+                  {'iconFile' in technology ? (
+                    <img src={import.meta.env.BASE_URL + 'icons/' + technology.iconFile} width="26" height="26" alt="" decoding="async" />
+                  ) : (
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d={technology.iconPath} />
+                    </svg>
+                  )}
+                  <span>{technology.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </section>
   )
 }

@@ -4,8 +4,8 @@
 
 .about-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
   gap: clamp(1.5rem, 5vw, 4rem);
 }
 
@@ -24,22 +24,28 @@
 
 .about-highlights li {
   display: flex;
-  align-items: center;
+  align-items: start;
   gap: 0.875rem;
-  padding: 0.875rem 1rem;
+  padding: 0.75rem 1rem;
   border: 1px solid rgb(0 230 118 / 15%);
   border-radius: 0.625rem;
   background: var(--color-card);
 }
 
+.about-highlights p {
+  margin-block-start: 0.25rem;
+  font-size: 0.9375rem;
+}
+
 .about-highlights svg {
+  margin-block-start: 0.125rem;
   flex: none;
   width: 1.375rem;
   height: 1.375rem;
   color: var(--color-accent);
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 46rem) {
   .about-layout {
     grid-template-columns: minmax(0, 1fr);
   }
