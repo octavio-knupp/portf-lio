@@ -9,8 +9,8 @@ export function Technologies() {
       <p>{technologyCopy.intro}</p>
 
       <div className="technology-groups">
-        {technologyGroups.map(({ title, items, learning }) => (
-          <div className="technology-group" data-learning={learning} key={title}>
+        {technologyGroups.map(({ title, items, secondary }) => (
+          <div className="technology-group" data-secondary={secondary} key={title}>
             <h3>{title}</h3>
             <ul className="technology-grid" role="list">
               {items.map((technology) => (

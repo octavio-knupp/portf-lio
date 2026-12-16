@@ -17,7 +17,7 @@ type Technology = {
 type TechnologyGroup = {
   title: string
   items: Technology[]
-  learning?: boolean
+  secondary?: boolean
 }
 
 export const getTechnologyGroups = (t: Messages['technologies']): TechnologyGroup[] => [
@@ -25,10 +25,16 @@ export const getTechnologyGroups = (t: Messages['technologies']): TechnologyGrou
     title: t.languages,
     items: [
       { name: 'Python', iconFile: 'python.svg', context: 'work', primary: true },
-      { name: 'Java', iconFile: 'java.svg', context: 'academic' },
-      { name: 'PHP', iconFile: 'php.svg', context: 'academic' },
       { name: 'JavaScript', iconFile: 'javascript.svg', context: 'projects' },
       { name: 'TypeScript', iconFile: 'typescript.svg', context: 'projects' },
+    ],
+  },
+  {
+    title: t.academic,
+    secondary: true,
+    items: [
+      { name: 'Java', iconFile: 'java.svg', context: 'academic' },
+      { name: 'PHP', iconFile: 'php.svg', context: 'academic' },
     ],
   },
   {
@@ -45,7 +51,6 @@ export const getTechnologyGroups = (t: Messages['technologies']): TechnologyGrou
     title: t.tools,
     items: [
       { name: 'SQL', iconPath: 'M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0', context: 'work' },
-      { name: 'NoSQL', iconPath: 'm12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5', context: 'academic' },
       { name: 'Git', iconFile: 'git.svg', context: 'course' },
       { name: 'GitHub', iconFile: 'github.svg', context: 'course' },
       { name: 'Vite', iconFile: 'vitejs.svg', context: 'portfolio' },
@@ -61,7 +66,7 @@ export const getTechnologyGroups = (t: Messages['technologies']): TechnologyGrou
   },
   {
     title: t.learning,
-    learning: true,
+    secondary: true,
     items: [
       { name: 'C#', iconFile: 'csharp.svg' },
       { name: '.NET', iconFile: 'dotnet.svg' },

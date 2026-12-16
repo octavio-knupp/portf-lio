@@ -28,9 +28,9 @@ export const getExperiences = (t: Messages['experiences']): ProfessionalExperien
     location: t.location,
     workMode: t.mode,
     responsibilities: [
-      t.development,
       t.automation,
       t.data,
+      t.development,
     ],
     project: {
       title: t.project,

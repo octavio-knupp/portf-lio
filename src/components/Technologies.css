@@ -14,11 +14,11 @@
   grid-column: 1 / -1;
 }
 
-.technology-group:has(+ [data-learning]) {
+.technology-group:has(+ [data-secondary]) {
   grid-column: span 3;
 }
 
-.technology-group[data-learning] {
+.technology-group[data-secondary] {
   grid-column: span 2;
 }
 
@@ -82,11 +82,11 @@
   font-weight: 600;
 }
 
-.technology-group[data-learning] h3 {
+.technology-group[data-secondary] h3 {
   border-color: var(--color-text-muted);
 }
 
-.technology-group[data-learning] .technology-card {
+.technology-group[data-secondary] .technology-card {
   border-style: dashed;
   border-color: rgb(245 245 245 / 24%);
   background: transparent;
